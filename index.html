@@ -1,0 +1,670 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="description" content="在手绘小镇里寻找 30 位伙伴和宝物，解开谜语，点亮生日夜。"><meta name="theme-color" content="#285452"><link rel="icon" href="data:,"><title>奇妙寻宝镇 · 生日大冒险</title>
+<!-- Copyright 2018 The ZCOOL KuaiLe Project Authors (https://github.com/googlefonts/zcool-kuaile)
+
+This Font Software is licensed under the SIL Open Font License, Version 1.1.
+This license is copied below, and is also available with a FAQ at:
+http://scripts.sil.org/OFL
+
+
+-----------------------------------------------------------
+SIL OPEN FONT LICENSE Version 1.1 - 26 February 2007
+-----------------------------------------------------------
+
+PREAMBLE
+The goals of the Open Font License (OFL) are to stimulate worldwide
+development of collaborative font projects, to support the font creation
+efforts of academic and linguistic communities, and to provide a free and
+open framework in which fonts may be shared and improved in partnership
+with others.
+
+The OFL allows the licensed fonts to be used, studied, modified and
+redistributed freely as long as they are not sold by themselves. The
+fonts, including any derivative works, can be bundled, embedded,
+redistributed and/or sold with any software provided that any reserved
+names are not used by derivative works. The fonts and derivatives,
+however, cannot be released under any other type of license. The
+requirement for fonts to remain under this license does not apply
+to any document created using the fonts or their derivatives.
+
+DEFINITIONS
+"Font Software" refers to the set of files released by the Copyright
+Holder(s) under this license and clearly marked as such. This may
+include source files, build scripts and documentation.
+
+"Reserved Font Name" refers to any names specified as such after the
+copyright statement(s).
+
+"Original Version" refers to the collection of Font Software components as
+distributed by the Copyright Holder(s).
+
+"Modified Version" refers to any derivative made by adding to, deleting,
+or substituting -- in part or in whole -- any of the components of the
+Original Version, by changing formats or by porting the Font Software to a
+new environment.
+
+"Author" refers to any designer, engineer, programmer, technical
+writer or other person who contributed to the Font Software.
+
+PERMISSION & CONDITIONS
+Permission is hereby granted, free of charge, to any person obtaining
+a copy of the Font Software, to use, study, copy, merge, embed, modify,
+redistribute, and sell modified and unmodified copies of the Font
+Software, subject to the following conditions:
+
+1) Neither the Font Software nor any of its individual components,
+in Original or Modified Versions, may be sold by itself.
+
+2) Original or Modified Versions of the Font Software may be bundled,
+redistributed and/or sold with any software, provided that each copy
+contains the above copyright notice and this license. These can be
+included either as stand-alone text files, human-readable headers or
+in the appropriate machine-readable metadata fields within text or
+binary files as long as those fields can be easily viewed by the user.
+
+3) No Modified Version of the Font Software may use the Reserved Font
+Name(s) unless explicit written permission is granted by the corresponding
+Copyright Holder. This restriction only applies to the primary font name as
+presented to the users.
+
+4) The name(s) of the Copyright Holder(s) or the Author(s) of the Font
+Software shall not be used to promote, endorse or advertise any
+Modified Version, except to acknowledge the contribution(s) of the
+Copyright Holder(s) and the Author(s) or with their explicit written
+permission.
+
+5) The Font Software, modified or unmodified, in part or in whole,
+must be distributed entirely under this license, and must not be
+distributed under any other license. The requirement for fonts to
+remain under this license does not apply to any document created
+using the Font Software.
+
+TERMINATION
+This license becomes null and void if any of the above conditions are
+not met.
+
+DISCLAIMER
+THE FONT SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
+EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO ANY WARRANTIES OF
+MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT
+OF COPYRIGHT, PATENT, TRADEMARK, OR OTHER RIGHT. IN NO EVENT SHALL THE
+COPYRIGHT HOLDER BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+INCLUDING ANY GENERAL, SPECIAL, INDIRECT, INCIDENTAL, OR CONSEQUENTIAL
+DAMAGES, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
+FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM
+OTHER DEALINGS IN THE FONT SOFTWARE.
+ -->
+<style>
+@font-face{font-family:town;src:url(town.woff2)}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+:root{--ink:#462625;--paper:#fff3d4;--red:#e85940;--u:clamp(.75px,min(.079vw,.124vh),1.55px);font-size:var(--u)}
+body{margin:0;overflow:hidden;background:#233d37;color:var(--ink);font:18rem town,"Microsoft YaHei",sans-serif;user-select:none;overscroll-behavior:none}
+button{color:inherit;font:inherit;position:relative;cursor:pointer;border:0;background:none;padding:0;touch-action:manipulation;transition:transform .14s,filter .14s}
+button:active{transform:translateY(3rem) scale(.95)!important}
+button:focus-visible{outline:3px solid #208fe9;outline-offset:3px}
+@media(hover:hover){button:hover{transform:translateY(-3rem);filter:brightness(1.04)}.item:hover img{transform:rotate(-8deg) scale(1.15)}}
+svg{width:1em;height:1em;display:block;overflow:visible;stroke:var(--ink);stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round;fill:none}
+[hidden]{display:none!important}
+#scene,#fx,#shade,#veil{position:fixed;inset:0;width:100%;height:100%}
+#scene{touch-action:none;cursor:grab}
+#scene:active{cursor:grabbing}
+#fx,#shade{pointer-events:none}
+#shade{background:linear-gradient(#34121820,transparent 16%, transparent 75%,#26141a5e);box-shadow:inset 0 0 65rem #32162338}
+#brand{position:fixed;left:max(23rem,env(safe-area-inset-left));top:max(17rem,env(safe-area-inset-top));width:303rem;height:81rem;pointer-events:none;transform:rotate(-4deg);filter:drop-shadow(1rem 4rem 0 #50251e) drop-shadow(0 4rem 4rem #30182060)}
+#brand svg{width:100%;height:100%}
+nav{position:fixed;right:max(24rem,env(safe-area-inset-right));top:max(23rem,env(safe-area-inset-top));display:flex;gap:12rem}
+body.party #tray,body.party #zoom,body.party nav,body.party #brand{opacity:0;pointer-events:none;transition:opacity .3s}
+.coin,.hint,.pill,.paper,#zoom{border:3rem solid var(--ink);box-shadow:inset 0 -5rem #dcae6e88,inset 0 3rem #fff9eb,0 4rem var(--ink),0 7rem 9rem #28141f55;background:var(--paper)}
+.coin,.hint{display:grid;place-items:center;border-radius:50%;width:54rem;height:54rem;font-size:32rem}
+.dot:after{content:'';position:absolute;right:-2rem;top:-2rem;width:12rem;height:12rem;border-radius:50%;background:#ff503b;border:2rem solid var(--ink)}
+#zoom{position:fixed;right:max(26rem,env(safe-area-inset-right));bottom:max(32rem,env(safe-area-inset-bottom));border-radius:30rem;display:grid;padding:2rem}
+#zoom button{width:44rem;height:46rem;display:grid;place-items:center;font-size:23rem}
+#zoom button+button{border-top:2rem dashed #b79164}
+.paper{border-radius:30rem;background-color:var(--paper);background-image:radial-gradient(#dca25d29 1rem,transparent 1.5rem),linear-gradient(100deg,#ffe8af,#fff5db 23%,#fff9e9 77%,#ffe9b9);background-size:9rem 9rem,100% 100%}
+.paper:before{position:absolute;content:'';inset:6rem 6rem 10rem;border-radius:23rem;border:1.8rem dashed #c78d58aa;pointer-events:none}
+#tray{position:fixed;bottom:max(23rem,env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);display:flex;align-items:center;justify-content:center;padding:14rem 22rem 17rem;gap:16rem;min-height:136rem}
+#mission{width:161rem;align-self:stretch;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:9rem;border-right:2rem dashed #c7905f99;padding:19rem 16rem 0 0}
+#flag{white-space:nowrap;position:absolute;top:-20rem;left:11rem;color:#fff8dc;background:#e8563c;border:2.5rem solid var(--ink);border-radius:7rem 7rem 13rem 13rem;padding:4rem 12rem 6rem;min-width:120rem;text-align:center;font-size:20rem;box-shadow:inset 0 -4rem #b43827,0 3rem #52291c42;text-shadow:0 2rem #922720;transform:rotate(-3deg)}
+#flag:before,#flag:after{content:'✦';color:#ffdb67;font-size:15rem;margin:0 4rem}
+#name{font-size:25rem;letter-spacing:-.7rem;white-space:nowrap;-webkit-text-stroke:.6rem}
+#progress{display:flex;align-items:center;gap:7rem;font-size:20rem}
+.track{width:85rem;height:15rem;border:2rem solid var(--ink);border-radius:12rem;background:#916442;overflow:hidden;box-shadow:inset 0 3rem #55362680}
+#bar{background:linear-gradient(#ffeb79,#ffa921);height:100%;transition:width .35s}
+#items{display:flex;gap:9rem}
+.item{display:grid;justify-items:center;align-content:center;gap:5rem;width:89rem;font-size:18rem;white-space:nowrap}
+.disc{width:73rem;height:73rem;border-radius:50%;display:grid;place-items:center;position:relative;background:var(--bg);box-shadow:inset 1rem 2rem 3rem #904b2c20;border:1.5rem solid #82563535}
+.item:nth-child(5n+1){--bg:#f9dda0}.item:nth-child(5n+2){--bg:#ffd2c7}.item:nth-child(5n+3){--bg:#c4e7d9}.item:nth-child(5n+4){--bg:#dcd7f4}.item:nth-child(5n){--bg:#c8e5f6}
+.item img{position:absolute;width:110%;height:110%;object-fit:contain;filter:drop-shadow(0 3rem 1rem #54231945);transition:transform .2s}
+.item.done img{opacity:.46;transform:scale(.88)}
+.done .disc:after{content:'✓';position:absolute;bottom:-1rem;right:-2rem;color:white;background:#3b9c61;border:2rem solid #294938;border-radius:50%;height:24rem;line-height:23rem;width:24rem;font:bold 19rem Arial}
+.done{color:#367044}
+#hint{margin:0 3rem 1rem 2rem;display:grid;justify-items:center;gap:8rem;white-space:nowrap;font-size:18rem}
+.hint{width:67rem;height:67rem;background:#ffd056;box-shadow:inset 0 -6rem #eb9133,inset 0 4rem #fff798,0 3rem var(--ink),0 6rem 4rem #62220d42;font-size:44rem}
+#toast{position:fixed;left:50%;transform:translateX(-50%);top:max(26rem,env(safe-area-inset-top));color:white;padding:10rem 19rem;background:#432729ef;border:2rem solid #fff1cbcc;box-shadow:0 4rem 8rem #2f0a1647;border-radius:30rem;pointer-events:none;text-align:center;max-width:90vw;width:max-content;font-size:19rem;transition:opacity .25s;opacity:0}
+#veil{display:grid;place-items:center;background:#24142580;backdrop-filter:blur(5px);touch-action:pan-y}
+#sheet{position:relative;width:min(91vw,540rem);padding:28rem 28rem 34rem;animation:pop .24s both;text-align:center}
+#inside{max-height:calc(91dvh - 65rem);overflow:auto;scrollbar-width:thin;padding:6rem}
+@keyframes pop{from{scale:.78;opacity:.4}75%{scale:1.025}to{scale:1;opacity:1}}
+#close{position:absolute;right:-8rem;top:-13rem;width:46rem;height:46rem;font-size:23rem;background:#ffca63;z-index:2}
+h1,h2,p{margin:0}h1{font-size:36rem;color:#803427;-webkit-text-stroke:1rem}h2{font-size:23rem;color:#ad472e;margin:13rem 0}
+p{font:600 17rem/1.6 'Microsoft YaHei',sans-serif;color:#6e4132;margin:12rem 0 18rem}
+.pill{padding:11rem 22rem 14rem;border-radius:30rem;background:#ffcc51;font-size:21rem;margin:6rem;box-shadow:inset 0 -5rem #b54b2238,inset 0 3rem #fff7c988,0 3rem var(--ink)}
+.alt{background:#fff3d8}
+.big{display:block;margin:4rem auto 14rem;width:143rem;height:129rem;object-fit:contain;filter:drop-shadow(0 5rem 3rem #5d372845);animation:float 3s infinite ease-in-out}
+@keyframes float{50%{transform:translateY(-5rem) rotate(-4deg)}}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12rem;margin:17rem 0}
+.level{border:2rem solid;border-radius:16rem;background:#ffdb80;padding:10rem 1rem;font-size:21rem;box-shadow:0 3rem}
+.level small{display:block;margin-bottom:3rem;color:#984031}
+.level:disabled,.locked{filter:grayscale(.8);opacity:.56;cursor:default}
+.shelf{display:grid;grid-template-columns:repeat(5,1fr);gap:14rem 2rem;justify-items:center;margin:20rem 0}
+.shelf .item{font-size:16rem;width:100%}
+.shelf .disc{width:62rem;height:62rem}
+#veil.fire{background:#32173130;backdrop-filter:none}
+@media (max-aspect-ratio:1/1),(max-width:710px) and (min-height:501px){
+:root{--u:clamp(.76px,.22vw,1.1px)}
+#brand{width:46vw;max-width:290rem;left:9rem;top:max(14rem,env(safe-area-inset-top))}
+nav{gap:5rem;right:10rem;top:max(21rem,env(safe-area-inset-top))}
+.coin{height:min(11vw,52rem);width:min(11vw,52rem)}
+#tray{min-height:0;width:96%;padding:12rem 9rem 14rem;display:block;bottom:max(12rem,env(safe-area-inset-bottom))}
+#mission{width:auto;flex-direction:row;padding:0;gap:12rem;height:44rem;border:0;margin-right:40rem}
+#flag{position:static;font-size:16rem;min-width:unset;padding:4rem 6rem;white-space:nowrap}
+#flag:before,#flag:after{display:none}
+#name{font-size:21rem}.track{width:14vw}
+#items{justify-content:space-evenly;gap:0;margin-top:7rem}
+.item{width:17vw;font-size:16rem}.disc{width:min(14vw,72rem);height:min(14vw,72rem)}
+#hint{position:absolute;right:7rem;top:-10rem;font-size:0}
+.hint{width:53rem;height:53rem;font-size:34rem}
+#zoom{bottom:calc(192rem + env(safe-area-inset-bottom));right:14rem}
+#toast{top:100rem;max-width:92vw}
+.shelf .disc{width:12vw;height:12vw;max-width:65rem;max-height:65rem}
+#sheet{padding-left:14rem;padding-right:14rem}
+}
+@media(max-height:540px) and (orientation:landscape){
+:root{--u:min(.112vw,.169vh)}
+#brand{width:264rem}nav{top:12rem;gap:8rem;right:15rem}
+.coin{width:42px;height:42px;font-size:25px}
+#tray{bottom:12rem}#zoom{right:12rem;bottom:15rem}
+#zoom button{width:38px;height:38px;font-size:19px}
+#toast{top:14rem;max-width:40vw;font-size:15px}
+.item,#hint{font-size:max(12px,18rem)}
+#sheet{font-size:16px;width:min(500px,84vw)}#inside{padding:9px}
+.pill,.level,p,h2{font-size:16px}.shelf .item{font-size:13px}
+}
+</style></head>
+<body><div id="loading" style="position:fixed;inset:0;z-index:30;display:grid;place-content:center;background:#285452;color:#ffe9a4;text-align:center;font-size:22px">✦　奇妙寻宝镇　✦<p style="color:#fff4db;font-size:16px">正在展开小镇地图…</p></div>
+<canvas id="scene" aria-label="寻宝地图，拖动探索，点一下寻找下方伙伴"></canvas><div id="shade"></div>
+<div id="brand" aria-label="奇妙寻宝镇"></div>
+<nav id="nav"></nav>
+<div id="zoom"></div>
+<section id="tray" class="paper">
+<button id="mission" title="关卡地图"><span id="flag"></span><span id="name"></span><span id="progress"><span class="track"><div id="bar"></div></span><span id="num"></span></span></button>
+<div id="items"></div><button id="hint" title="显示位置 H" aria-label="提示"><span class="hint"></span>提示</button></section>
+<div id="toast" role="status"></div>
+<div id="veil" hidden><section class="paper" id="sheet" role="dialog" aria-modal="true"><button id="close" class="coin" title="关闭"></button><div id="inside"></div></section></div>
+<canvas id="fx"></canvas>
+<script>
+'use strict';
+// Each path uses the original painting's 2720 x 1530 coordinate system.
+// name | clue | discovery | contour
+const rows=[
+['蜜蜂','马戏团里，谁穿着黄黑条纹？','我是团长！只是个子有点小。','M254 794L276 798Q305 781 296 807L291 820L309 831L320 858L309 862L305 887L296 887L300 869L269 870L261 886L249 881L256 867L236 837L248 831L263 824Z'],
+['草莓','蛋糕顶上最大的那颗红果子。','奶油滑梯，出发！','M944 227Q937 196 964 182L960 169L970 168L977 180L993 165L1003 176L998 181Q1035 197 1024 232Q1017 246 993 234Q963 250 944 227Z'],
+['蝴蝶结狗','我趴在魔法屋顶，耳朵垂到云里。','汪！我闻到了生日蛋糕！','M1834 850Q1855 833 1861 794Q1874 767 1902 772L1898 756L1924 758L1952 766L2009 759L2004 777Q2046 777 2045 809L2057 857L2023 869L2007 852L2022 884L1992 891L1984 902L1905 895L1894 884L1899 844Q1856 894 1834 850Z'],
+['派对小象','我戴着尖尖帽，站在草地的小路上。','我带了整箱会笑的气球。','M1228 1119Q1238 1083 1278 1075Q1301 1055 1336 1062Q1370 1018 1405 1016L1426 1001L1435 1025L1411 1033L1399 1066L1425 1090Q1450 1177 1411 1169L1378 1156L1418 1190L1402 1224L1354 1206L1351 1241L1317 1238L1316 1210L1303 1238L1267 1229L1274 1199L1252 1185L1279 1137Q1244 1151 1228 1119Z'],
+['蓝尾鸟','顺着右边的山坡，往天空看。','云朵尝起来，居然像汽水。','M2510 250Q2502 210 2544 215L2551 228L2547 194L2567 210L2571 231Q2596 230 2573 189Q2608 199 2598 241L2580 268L2562 275L2556 290L2550 288L2550 275Q2515 267 2510 250Z'],
+['红苹果','苹果屋前，挨着橘子头的那一颗。','一咬就会唱歌。','M1566 391L1583 375L1574 362L1582 355L1594 371Q1625 367 1624 408Q1613 446 1575 417Z'],
+['条纹领结','巨大蝴蝶结压住了半朵云。','这是给整座房子的礼物。','M2174 963L2181 899L2202 837Q2236 840 2272 908L2319 903Q2375 888 2437 907L2412 1019L2388 1043L2346 986L2339 1153L2304 1098L2287 1013L2268 1064L2239 1018L2272 952L2221 966L2163 1014Z'],
+['小吊灯','最左边的山脚下，有一盏粉红屋檐的灯。','这里住着一只怕黑的萤火虫。','M7 614L25 567L56 555L72 492L90 538L143 570L160 613L150 662L129 657L122 597L110 611L127 716L107 741L92 718L87 641L69 669L51 655L49 603L32 673L15 682Z'],
+['金星星','马戏团入口上方，最大的一颗五角星。','我从天上偷偷溜了下来。','M344 449L360 446L371 426L379 446L398 452L382 460L382 483L364 470L346 478L350 461Z'],
+['小黑猫','我在草丛边，偷看一只打开的行李箱。','嘘，箱子里有鱼干。','M1586 1331L1594 1297L1582 1266L1609 1279L1633 1268L1633 1311L1650 1339L1621 1363L1594 1360Z'],
+['魔法帽','苹果屋下面，谁把一顶大黑帽子挂在了半空？','戴上我，星期一就变成周末。','M1451 676L1483 652L1488 592L1496 568L1484 528L1511 541L1526 510L1553 551Q1611 553 1628 615Q1671 593 1678 632L1663 647L1603 657L1559 679Q1472 724 1451 676Z'],
+['方盒猫','草地上有只猫，躲进长脚的纸箱。','我的家每天都在散步。','M83 1215L99 1180L144 1146L158 1114L148 1017L194 1001L180 971L217 976L231 1003L287 997L290 973L328 967L321 995L374 997L397 1060L391 1087L455 1091L480 1110L405 1116L388 1138L408 1258L373 1246L355 1134L334 1138L323 1243L292 1225L289 1139L275 1136L250 1226L231 1199L246 1136L212 1132L182 1249L165 1218L175 1149Z'],
+['独眼鼠','小象身旁有只长着粉红大耳朵的小怪兽。','我眨一次眼，你眨两次。','M1452 1099L1476 1048L1508 1095L1533 1086L1556 1097L1578 1057L1612 1094L1604 1118L1572 1107L1560 1123L1578 1159L1566 1212L1544 1203L1540 1166L1521 1216L1499 1205L1490 1148L1506 1116Z'],
+['卷卷蛇','我的尾巴垂在马戏团和蛋糕之间。','尾巴打结了，帮我解一下！','M757 1022Q745 935 830 885L850 796Q762 796 780 717L805 675L868 655L923 679Q973 747 915 794L882 792L865 837Q926 808 953 877Q963 938 834 910L779 959L793 1023L771 1043Z M857 888L900 887L879 866L863 872Z'],
+['长耳兔','红幕布前，两只耳朵竖得高高的。','我的魔术是把胡萝卜变没。','M398 949L449 893L497 868L526 808L552 816L546 853Q584 792 596 830L563 876L564 913L591 960L560 969L528 955L499 970L412 966Z'],
+['小蜡烛','我站在全镇最高的甜点上，头顶开着一朵火花。','许愿前，先闭上眼。','M1101 178L1102 48L1117 45Q1097 33 1116 0L1127 0Q1147 27 1125 46L1151 48L1159 182Z'],
+['波点蘑菇','苹果屋右边长了两把小伞，姐姐穿着红底白点裙。','下雨时，小蚂蚁都挤在我伞下。','M2023 262L2051 240Q2071 225 2074 278L2055 276L2045 318L2035 311L2041 273Z'],
+['小扫帚','蛋糕屋的窗边，我没长翅膀也能带女巫飞。','我只扫烦恼，不扫落叶。','M975 720L998 708L991 682L1011 677L1022 701L1035 694L1056 756L1041 769L1046 793L1016 796L991 770Z'],
+['姜饼人','头顶一条晾衣绳，身子像人，闻着像饼干。','别把我和下午茶放在一起！','M1325 919L1340 914L1354 920Q1345 882 1377 885Q1408 889 1391 917L1407 937L1398 942L1399 970L1387 971L1376 953L1368 968L1356 964L1352 941L1331 935Z'],
+['猫咪花','我有猫耳朵，打哈欠时，脚下开出一朵粉花。','太阳一晒就犯困。','M2170 268L2194 309L2234 287L2210 247L2233 246L2240 210L2256 229L2272 216L2292 249L2309 257L2294 277L2322 289L2333 317L2302 341L2269 351L2260 425L2251 425L2241 349L2184 341Z'],
+['橘子头','抓住带金光的橘子头！','我在练习瞬间移动。','M1450 441L1467 419L1483 383L1511 363L1504 347L1549 355L1537 368L1562 386L1578 435L1592 453L1570 461L1560 486L1501 492L1473 470L1458 469Z'],
+['奶糖猫','抓住跑出来的金色小猫！','今天我比风还快。','M1153 1258L1172 1213L1188 1214L1204 1234L1223 1235L1239 1214L1257 1226L1270 1263L1255 1286L1260 1331L1300 1333L1301 1353L1252 1352L1239 1369L1216 1360L1203 1348L1188 1365L1160 1360L1168 1279Z'],
+['云朵鱼','抓住偷溜下云朵的白鱼！','在空气里游泳，也能吐泡泡。','M2036 1378L2052 1355L2111 1349L2133 1328L2164 1336L2194 1329L2228 1346L2271 1358L2316 1380L2308 1398L2369 1428L2290 1419L2218 1416L2102 1412L2040 1398Z'],
+['薄荷怪','抓住软乎乎的薄荷怪！','我的本领是把夏天冻住。','M959 1244Q961 1195 1041 1193L1087 1210L1123 1258L1138 1311L1116 1324L1093 1305L1088 1360L1073 1366L1049 1353L976 1374L959 1354L967 1284Z'],
+['小布丁','抓住会跳的布丁！','快让我歇歇，我要晃散啦。','M1533 1005L1543 992Q1532 960 1569 965Q1593 965 1588 991L1595 1019L1541 1016Z'],
+['星星窗','大蝴蝶结旁，一扇藏着整个夜空的窗。','星光已装满，请签收。','M1961 1042Q2072 995 2225 1030L2204 1040L2198 1098L2221 1099L1990 1117L2007 1103L2001 1046Z'],
+['飞天糖','苹果屋正中，一颗有翅膀似的条纹糖。','苹果味的风，尝尝看！','M1768 367L1781 337L1799 329L1794 321L1803 309L1818 316L1811 334L1839 337Q1865 360 1840 382L1785 377Z'],
+['火焰鱼','顺着草地一直往右下角走，寻找火红的大尾巴。','我的尾巴就是今晚的烟花。','M2281 1325L2291 1288L2281 1232L2324 1256L2352 1224L2373 1249L2438 1226L2521 1225L2574 1220L2540 1250L2501 1307L2569 1288L2620 1282L2662 1199L2694 1185L2662 1235L2687 1284L2657 1320L2601 1368L2604 1435L2528 1496L2446 1479L2396 1456L2348 1463L2297 1421L2318 1389L2266 1356Z'],
+['风车花','马戏团前，红帽子小朋友举着的那朵花。','轻轻一吹，整个镇子就转起来了。','M657 1316Q664 1291 714 1309L721 1277L746 1250Q790 1274 743 1328L797 1337Q812 1377 761 1368Q789 1428 749 1405L715 1373L674 1394L670 1367L693 1347Z'],
+['小黄鸭','蛋糕屋左侧，有只小鸭躲在屋檐下面。','嘎！最后一束光，送给你。','M851 459L863 451L879 453L887 463L880 471L886 489L903 503L878 506L871 482L861 477Z']
+];
+const chapters=[
+['生日邀请函','找齐五位客人，点亮第一束烛光！','客人到齐了，可礼物跑哪儿去了？'],
+['失踪的礼物','试试向上拖动画面，看看贴纸栏后面！','刚包好礼物，灯就灭了！只剩下影子……'],
+['影子捉迷藏','看轮廓猜伙伴。点剪影可以读线索。','原来是淘气的影子在玩捉迷藏。'],
+['谜语邮局','点问号读谜语，再去画里找答案。','信读完了，五个小淘气从信封里跳了出来！'],
+['逃跑的贴纸','抓有金边的分身！点贴纸或灯泡能暂时定住它。','小淘气们答应一起去点亮夜空。'],
+['点亮星夜','移动指尖照亮夜色。找到伙伴，灯光就会变亮。','六束烛光集齐了，点亮生日蜡烛吧！']
+];
+
+
+const $=s=>document.querySelector(s), scene=$('#scene'),g=scene.getContext('2d'), fx=$('#fx'),f=fx.getContext('2d'),art=new Image();
+const PI=Math.PI,rand=n=>Math.random()*n,clamp=(x,a,b)=>Math.max(a,Math.min(x,b)),dist=Math.hypot;
+const shapes={
+book:'<path fill="#ea6447" d="M5 7Q5 4 9 4H26V26H8Q5 26 5 23Z"/><path fill="#fff1bc" d="M26 22H9Q4 23 6 27Q7 29 10 29H27L26 26Z"/><path d="M10 5V21" stroke-width="1.5"/><path fill="#ffde58" stroke-width="1.6" d="M18 7L20 11L24 12L21 15L21 19L18 17L14 19L15 15L12 12L16 11Z"/>',
+sound:'<path fill="#fba83b" d="M3 12H9L17 5V27L9 21H3Z"/><path d="M22 11Q27 16 22 21M26 6Q35 16 26 26" stroke-width="3"/>',
+mute:'<path fill="#b99f84" d="M3 12H9L17 5V27L9 21H3Z"/><path d="M22 12L30 20M22 20L30 12" stroke-width="3"/>',
+full:'<path d="M5 12V5H12M20 5H27V12M27 20V27H20M12 27H5V20" stroke-width="3.7"/>',
+pause:'<rect x="7" y="5" width="6" height="22" rx="2" fill="#754331"/><rect x="19" y="5" width="6" height="22" rx="2" fill="#754331"/>',
+plus:'<path d="M4 16H28M16 4V28" stroke-width="4"/>',minus:'<path d="M4 16H28" stroke-width="4"/>',
+close:'<path d="M5 5L27 27M27 5L5 27" stroke-width="4"/>',
+bulb:'<g stroke-width="1.9"><path fill="#fff6ae" d="M12 23C12 20 7 18 7 13A9 9 0 1 1 25 13C25 18 20 20 20 23Z"/><path d="M13 14L16 17L19 14M16 17V22M2 6L4 8M1 15H3M30 6L28 8M29 15H31M16 0V1"/><path fill="#81c6b4" d="M12 23H20V27L17 30H15L12 27Z"/><path d="M12 26H20"/></g>'};
+function icon(k){return '<svg viewBox="0 0 32 32" aria-hidden="true">'+shapes[k]+'</svg>'}
+$('#nav').innerHTML=['book','sound','full','pause'].map((k,i)=>'<button class="coin" id="'+k+'" title="'+['贴纸册','声音','全屏','暂停与选关'][i]+'">'+icon(k)+'</button>').join('');
+$('#zoom').innerHTML='<button title="放大" id="plus">'+icon('plus')+'</button><button title="缩小" id="minus">'+icon('minus')+'</button>';
+$('#close').innerHTML=icon('close');$('.hint').innerHTML=icon('bulb');
+function logo(){
+let letters=[...'奇妙寻宝镇'].map((s,i)=>'<text x="'+(94+45*i)+'" y="'+[56,54,57,57,61][i]+'" transform="rotate('+[-9,5,-5,4,8][i]+' '+(94+45*i)+' 37)" fill="'+['#ffd047','#ff7962','#78dbca','#ffcd43','#ff8661'][i]+'">'+s+'</text>').join('');
+$('#brand').innerHTML='<svg viewBox="0 0 308 82"><g stroke="#fff6d6" stroke-width="14" font-family="town" font-size="51" text-anchor="middle">'+letters+'</g><g stroke-width="7" paint-order="stroke" font-family="town" font-size="51" text-anchor="middle">'+letters+'</g><g stroke-width="4"><path d="M30 50L12 70" stroke="#fff6d6" stroke-width="24"/><path d="M30 50L12 70" stroke-width="16"/><path d="M30 50L12 70" stroke="#d96b3a" stroke-width="9"/><circle cx="45" cy="34" r="30" fill="#fff6d6" stroke="#fff6d6"/><circle cx="45" cy="34" r="27" fill="#ffbf37"/><circle cx="45" cy="34" r="20" fill="#75cfc9" stroke-width="3"/><path d="M32 29Q36 20 44 20" stroke="#fff"/><path d="M48 20Q48 33 60 35Q49 37 45 49Q43 37 32 35Q45 33 48 20" fill="#fff49a" stroke-width="2"/><path d="M12 4L15 12L23 15L15 18L11 27L8 18L0 14L9 12Z" fill="#ffdd59" stroke-width="2.5"/></g></svg>'}
+logo();
+const key='wonderTown.v1';
+let data={level:0,hits:[],owned:[],stars:[],best:0,sound:true,bgm:2,used:0},storage=true;
+try{Object.assign(data,JSON.parse(localStorage.getItem(key))||{})}catch{storage=false}
+function save(){try{localStorage.setItem(key,JSON.stringify(data))}catch{storage=false}}
+// The first user gesture unlocks the music and game sounds together.
+let audio,master;
+const tracks=[{},{}];
+function songIndex(){return level===5&&!race?1:0}
+const songs=['night.mp3','night.mp3'];
+const levelsBgm=[0,.14,.29,.53],labelsBgm=['关','轻柔','标准','响亮'];
+function mix(){
+ if(!audio)return;
+ const now=audio.currentTime;
+ master.gain.setTargetAtTime(data.sound&&!document.hidden?1:0,now,.014);
+ const target=levelsBgm[data.bgm]*(mode==='party'||modal==='pause'?0:paused ? .36 : 1);
+ tracks.forEach(({bed},i)=>{
+   if(bed)bed.gain.setTargetAtTime(i===songIndex()?target:0,now,mode==='party' ? .045 : .14)
+ })
+}
+async function loadMusic(){
+ if(!audio||!data.sound||!data.bgm)return;
+ const i=songIndex(),entry=tracks[i];
+ if(entry.loading||entry.node)return;
+ entry.loading=true;
+ try{
+ const res=await fetch(songs[i]);if(!res.ok)throw Error('music '+res.status);
+ const clip=await audio.decodeAudioData(await res.arrayBuffer());
+ const bed=audio.createGain();bed.gain.value=0;bed.connect(master);entry.bed=bed;
+ const node=audio.createBufferSource();node.buffer=clip;node.loop=true;node.connect(bed);
+ node.start();entry.node=node;mix()
+ }catch(e){console.warn('配乐加载失败，可点击重试',e)}
+ finally{entry.loading=false}
+}
+function unlock(){
+ if(!data.sound||document.hidden||!ready)return;
+ try{
+ if(!audio){
+ audio=new (window.AudioContext||window.webkitAudioContext)();
+ master=audio.createGain();master.connect(audio.destination);
+ mix()
+ }
+ if(audio.state!=='running')audio.resume().catch(()=>{});
+ loadMusic()
+ }catch{}
+}
+function setMusic(){
+ data.bgm=(data.bgm+1)%levelsBgm.length;
+ if(data.bgm)data.sound=true;
+ save();soundIcon();unlock();mix();musicText()
+}
+function musicText(){
+ const b=document.getElementById('musicBtn');
+ if(b)b.textContent='♫  背景音乐　'+labelsBgm[data.bgm]+(data.sound?'':'（已静音）')
+}
+document.addEventListener('pointerdown',unlock,true);
+document.addEventListener('keydown',unlock,true);
+document.addEventListener('touchend',unlock,true);
+document.addEventListener('visibilitychange',()=>{
+ if(!audio)return;
+ if(document.hidden)audio.suspend().catch(()=>{});
+ else if(data.sound)unlock();
+ mix()
+});
+window.addEventListener('pagehide',()=>audio?.suspend().catch(()=>{}));
+
+function tone(notes,d=.13,type='sine',volume=.055){
+ if(!data.sound||!audio||audio.state!=='running')return;
+ notes.forEach((n,i)=>{if(!n)return;let o=audio.createOscillator(),a=audio.createGain(),t=audio.currentTime+d*i;
+ o.type=type;o.frequency.value=n;a.gain.setValueAtTime(.0001,t);a.gain.exponentialRampToValueAtTime(volume,t+.013);a.gain.exponentialRampToValueAtTime(.0001,t+Math.max(.16,d*3.3));o.connect(a).connect(master);o.start(t);o.stop(t+d*4+.2)})
+}
+
+
+function soundIcon(){$('#sound').innerHTML=icon(data.sound?'sound':'mute');$('#sound').title=data.sound?'关闭声音':'打开声音'}
+soundIcon();
+const targets=rows.map(([name,clue,line,d],id)=>{
+ let coords=d.match(/[0-9]+/g).map(Number),xs=coords.filter((v,i)=>i%2===0),ys=coords.filter((v,i)=>i%2===1);
+ let a=Math.min(...xs),b=Math.min(...ys),w=Math.max(...xs)-a,h=Math.max(...ys)-b;
+ return {id,name,clue,line,p:new Path2D(d),w,h,x:a+w/2,y:b+h/2}
+});
+function sticker(o,shadow,gold=false){
+ let c=document.createElement('canvas');c.width=c.height=248;let t=c.getContext('2d'),s=202/Math.max(o.w,o.h);
+ t.translate(124,124);t.scale(s,s);t.translate(-o.x,-o.y);t.strokeStyle=gold?'#ffdd54':'#fffdf4';t.lineWidth=19/s;t.lineJoin='round';t.stroke(o.p);t.clip(o.p,'evenodd');
+ if(shadow){t.fillStyle='#463040';t.fillRect(0,0,2720,1530)}else t.drawImage(art,0,0);
+ return c
+}
+let W,H,D,unit,scale,base,x,y,z,goal=null,level=data.level,list,hits,used,focus=-1,beacon=null,stage=0,gameT=0,chain=0,lastHit=-20,miss=0,score=0,race=false,left=60,queue=[],mode='play',particles=[],flights=[],reveal=0,ready=false,modal='',fire=0,paused=false;
+const pointers=new Map(),ui=$('#tray'),veil=$('#veil'),inside=$('#inside');
+let toastTime;
+function toast(s,d=2400){let e=$('#toast');e.textContent=s;e.style.opacity=1;clearTimeout(toastTime);toastTime=setTimeout(()=>e.style.opacity=0,d)}
+function resize(){
+ W=innerWidth;H=innerHeight;D=Math.min(2,devicePixelRatio||1);unit=parseFloat(getComputedStyle(document.documentElement).fontSize);
+ for(let c of [scene,fx]){c.width=Math.round(W*D);c.height=Math.round(H*D);c.getContext('2d').setTransform(D,0,0,D,0,0)}
+ base=Math.max(W/2720,H/1530);resetView();pointers.clear()
+}
+function resetView(){goal=null;z=1;scale=base;x=(W-2720*scale)/2;y=Math.min(0,(H-1530*scale)*.35);limit()}
+function limit(){
+ const side=Math.min(W*.18,88*unit),a=$('#nav').getBoundingClientRect().bottom+13,b=H-ui.getBoundingClientRect().top+24;
+ x=clamp(x,W-scale*2720-side,side);y=clamp(y,H-scale*1530-b,a)
+}
+function zoom(v,X=W/2,Y=H*.46){goal=null;reveal=0;let n=clamp(v,1,4.5);x=X-(X-x)*n/z;y=Y-(Y-y)*n/z;z=n;scale=base*z;limit();if(n===1&&W/H>1.45&&Math.abs(W/H-16/9)<.35)resetView()}
+function getPos(id){
+ let o=targets[id];if(level!==4||race)return o;
+ let i=id-20,t=o.clock*1.13+i*2.52;
+ if(o.freeze>stage)t=o.still;
+ o.t=t;
+ return {x:1360+Math.sin(.74*t+i*.7)*(950+120*Math.sin(t*.9)),y:706+Math.sin(t*1.51)*405+90*Math.cos(2.14*t),w:210,h:210}
+}
+function showAt(id){
+ reveal=0;
+ let o=targets[id],p=getPos(id);
+ if(level===4&&!race){o.still=o.t;o.freeze=stage+6}
+ focus=id;beacon={id,until:stage+5};
+ let v=clamp(Math.min(W,H)*.235/(Math.max(p.w,p.h)*base),1.15,3.4);
+ goal={x:p.x,y:p.y,z:v};tone([494,740,988])
+}
+function updateProgress(){
+ $('#num').textContent=race?score+' 个':hits.length+' / 5';$('#bar').style.width=(race?left/60:hits.length/5)*100+'%';
+ if(race)$('#flag').textContent=Math.ceil(left)+' 秒'
+}
+function tile(id,done=false,album=false){
+ const o=targets[id],mask=!done&&!album&&!race,shadow=mask&&(level===2||level===3),riddle=mask&&level===3;
+ let label=riddle?'谜语'+'一二三四五'[id-15]:shadow?'影子'+'一二三四五'[id-10]:o.name;
+ return '<button data-id="'+id+'" class="item '+(done?'done':'')+'"><span class="disc">'+(riddle?'<b style="font-size:41rem">?</b>':'<img draggable="false" src="'+(shadow?o.dark:o.pic)+'" alt="">')+'</span>'+label+'</button>'
+}
+function hud(){
+ $('#name').textContent=race?'闪电寻宝':chapters[level][0];
+ $('#flag').textContent='第 '+(level+1)+' 关';
+ $('#items').innerHTML=list.map(id=>tile(id,hits.includes(id))).join('');
+ $('#hint').style.display=race?'none':'';updateProgress()
+}
+function reset(l,restore=false,speed=false){
+ celebrated=false;document.body.classList.remove('party');hide();level=l;race=speed;mode='play';mix();loadMusic();score=0;left=60;reveal=0;lastHit=-20;miss=0;chain=0;beacon=null;focus=-1;fire=0;flights=[];particles=[];gameT=0;
+ list=race?shuffle().slice(0,5):Array.from({length:5},(_,i)=>l*5+i);
+ hits=restore?data.hits.slice():[];used=restore?data.used:0;
+ targets.forEach(o=>{o.freeze=0;o.clock=0});
+ if(!race){data.level=l;data.hits=hits;data.used=used;save()}
+ hud();resetView();
+ if(hits.length===5)finish(true);
+ else if(race)toast('60 秒内随便找！点错会扣 2 秒',3400);
+ else if(l||W/H<1.38||W/H>1.93)toast(l?chapters[l][1]:'左右拖动画面，找齐下方五位伙伴',4000)
+}
+function shuffle(){let a=targets.map(o=>o.id);for(let i=a.length-1;i>0;i--){let j=Math.floor(rand(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function hint(id){
+ if(mode!=='play'||race)return;
+ if(!list.includes(id)||hits.includes(id))id=list.find(v=>!hits.includes(v));
+ data.used=++used;save();hide();showAt(id);toast('找金色光圈！',680)
+}
+function addBurst(a,b,n=24,r=1){
+ for(let i=0;i<n;i++){
+ let t=rand(PI*2),v=(55+rand(185))*unit*r;
+ particles.push({x:a,y:b,vx:Math.cos(t)*v,vy:Math.sin(t)*v-60*unit,life:1,rot:t,color:['#ffcc36','#ff7352','#fff8bc','#67f5dd','#ffa8c8'][i%5],size:(3+rand(8))*unit*r})
+ }}
+function found(id){
+ let o=targets[id],p=getPos(id),X=p.x*scale+x,Y=p.y*scale+y;
+ chain=stage-lastHit<4?chain+1:1;lastHit=stage;miss=0;
+ let dest=$('#items [data-id="'+id+'"] .disc').getBoundingClientRect();
+ flights.push({o,X,Y,ex:dest.x+dest.width/2,ey:dest.y+dest.height/2,age:0});
+ addBurst(X,Y);tone([523,659,784,1047].map(a=>a*Math.pow(1.05946,Math.min(7,chain-1))),.075);
+ if(chain>=2)toast(chain+' 连击！  '+o.name+' ✓',1050);
+ else toast(o.name+'   ·   '+o.line,1700);
+ if(!race&&!data.owned.includes(id)){data.owned.push(id);$('#book').classList.add('dot')}
+ if(race){score++;list[list.indexOf(id)]=shuffle().find(v=>!list.includes(v))}
+ else {hits.push(id);data.hits=hits;save()}
+ hud();
+ if(beacon?.id===id){beacon=null;goal=null;reveal=stage+.92}
+ if(hits.length===5){mode='ending';reveal=stage+1.18}
+}
+function hitTest(id,a,b){
+ const p=getPos(id),o=targets[id],pad=clamp(21/scale,12,120);
+ if(level===4&&!race)return dist(a-p.x,b-p.y)<Math.max(97,pad+52);
+ if(Math.abs(a-o.x)>o.w/2+pad||Math.abs(b-o.y)>o.h/2+pad)return false;
+ g.save();g.resetTransform();g.lineWidth=pad*1.7;g.lineJoin='round';
+ let ok=g.isPointInPath(o.p,a,b,'evenodd')||g.isPointInStroke(o.p,a,b);g.restore();return ok
+}
+function tap(X,Y){
+ if(mode!=='play'||paused)return;
+ let a=(X-x)/scale,b=(Y-y)/scale;if(a<0||a>2720||b<0||b>1530){resetView();return}
+ let id=list.find(i=>!hits.includes(i)&&hitTest(i,a,b));if(id!==undefined){found(id);return}
+ chain=0;miss++;
+ particles.push({x:X,y:Y,life:1,ring:true});
+ if(race){left=Math.max(0,left-2);toast('−2 秒',630);tone([240,160]);return}
+ let friend=targets.find(o=>gHit(o,a,b));
+ if(friend&&hits.includes(friend.id))toast(friend.name+' 已经找到啦！',1100);
+ else if(miss%3===0)toast('点下方贴纸读线索，或试试灯泡',2200);
+ else if(friend)toast(friend.name+'  ·  '+(level===4?'去抓有金边的分身！':friend.line),1600);
+ else if(dist(a-1123,b-27)<55){addBurst(X,Y,45);tone([523,523,587,523,698,659],.18);return}
+ tone([294,220],.055,'sine',.028)
+}
+function gHit(o,a,b){g.save();g.resetTransform();let v=g.isPointInPath(o.p,a,b);g.restore();return v}
+function hide(){modal='';veil.hidden=true;paused=false;mix();veil.className='';pointers.clear();$('#toast').style.opacity=0;ui.inert=false;$('#nav').inert=false;$('#zoom').inert=false}
+function show(k,html,required=false){
+ if(k!=='win')veil.className='';
+ modal=k;paused=true;mix();pointers.clear();ui.inert=true;$('#nav').inert=true;$('#zoom').inert=true;veil.hidden=false;$('#close').hidden=required;
+ inside.innerHTML=html;inside.scrollTop=0;$('#toast').style.opacity=0;
+}
+const btn=(text,action,alt=false)=>'<button class="pill '+(alt?'alt':'')+'" data-act="'+action+'">'+text+'</button>';
+const big=(id,dark=false)=>'<img draggable="false" class="big" src="'+(dark?targets[id].dark:targets[id].pic)+'">';
+function clue(id){
+ if(mode!=='play')return;
+ if(race){toast('在画里找到它！计时中不能用提示。');return}
+ const o=targets[id],done=hits.includes(id);
+ if(level===4&&!done){const p=getPos(id);o.still=o.t;o.freeze=stage+5;toast(o.name+' 定住了 5 秒！');return}
+ focus=id;
+ show('clue',big(id,!done&&level===2).replace(/^.*$/,s=>level===3&&!done?'':s)+'<h1>'+(!done&&(level===2||level===3)?'线索 '+(id%5+1):o.name)+'</h1><p>'+(done?o.line:o.clue)+'</p>'+btn('回到画里','back')+(done?'':btn('提示位置','guide',true)))
+}
+function album(){
+ $('#book').classList.remove('dot');
+ show('album','<h1>我的贴纸册</h1><h2>已收集 '+data.owned.length+' / 30</h2><div class="shelf">'+targets.map(o=>data.owned.includes(o.id)?tile(o.id,false,true):'<div class="item locked"><span class="disc">?</span>第 '+(Math.floor(o.id/5)+1)+' 关</div>').join('')+'</div>'+btn('回到画里','back'))
+}
+function levels(){
+ let m=data.stars.filter(Boolean).length;
+ show('levels','<h1>小镇生日会</h1><p>每关找齐 5 张贴纸，集齐六束烛光。<br>不用灯泡得三星，用一两次得两星。</p><div class="grid">'+chapters.map(([s],i)=>'<button class="level" data-level="'+i+'" '+(m<i?'disabled':'')+'><small>第 '+(i+1)+' 关　'+(m<i?'未解锁':'★'.repeat(data.stars[i]||0)+'☆'.repeat(3-(data.stars[i]||0)))+'</small>'+s+'</button>').join('')+'</div>'+btn('闪电寻宝 · 60 秒','speed')+btn('返回','back',true))
+}
+function pause(){
+ if(paused||mode!=='play')return;
+ show('pause','<h1>休息一下</h1><p>'+(race?'点中任意目标得 1 分，点错扣 2 秒。':'找出下方的伙伴和宝物，点贴纸看线索。<br>灯泡能提示位置，会影响本关星星。')+'<br>拖动画面探索，双指或滚轮缩放。<br>'+(storage?'进度自动保存在本机浏览器。':'浏览器未开放存储，进度仅本次有效。')+'</p>'+btn('继续玩','back')+btn('重新开始','retry',true)+'<br>'+btn('选择关卡','levels',true)+btn('闪电寻宝','speed',true)+'<br><button id="musicBtn" class="pill alt" data-act="music"></button>');musicText()
+}
+function finish(restored=false){
+ mode='result';let stars=used===0?3:used<3?2:1;
+ data.stars[level]=Math.max(data.stars[level]||0,stars);save();
+ if(!restored)tone([523,659,784,1047,0,784,1047],.14);
+ show('win','<h1 style="color:#ffb326;-webkit-text-stroke:2rem #733623;font-size:48rem">'+'★'.repeat(stars)+'☆'.repeat(3-stars)+'</h1><h1>'+chapters[level][0]+' · 完成</h1><div class="shelf">'+list.map(i=>tile(i,false,true)).join('')+'</div><h2>烛光 '+(level+1)+' / 6　·　提示 '+used+' 次</h2><p>'+chapters[level][2]+'</p>'+btn(level===5?'点燃蜡烛':'下一关',level===5?'celebrate':'next')+btn('再玩一次','retry',true)+btn('选关','levels',true),true)
+}
+function speedEnd(){
+ mode='result';data.best=Math.max(score,data.best);save();tone([784,659,523]);
+ show('win','<h2>闪电寻宝 · 时间到</h2><h1>找到 '+score+' 个！</h1><p>个人纪录　'+data.best+' 个</p>'+btn('再来一次','speed')+btn('回到故事','story',true),true)
+}
+function celebrate(){
+ hide();celebrated=true;document.body.classList.add('party');mode='party';mix();partyEnd=stage+5.6;fire=0;resetView();goal={x:1122,y:130,z:1.45};tone([523,523,587,523,698,659,0,523,523,587,523,784,698,0,523,523,1047,880,698,659,587,0,932,932,880,698,784,698],.205)
+}
+function birthday(){
+ mode='result';show('win',big(15)+'<h1>小镇，生日快乐！</h1><p>你把 30 张贴纸都收进了故事里。<br>获得 '+data.stars.reduce((a,b)=>a+b,0)+' / 18 颗星　·　全镇寻宝大师</p>'+btn('看贴纸册','album')+btn('挑战 60 秒','speed')+btn('选关','levels',true),true);veil.className='fire'
+}
+function back(){
+ if($('#close').hidden)return;
+ if(modal==='profile'){album();return}
+ if(mode==='result'){if(race)speedEnd();else if(celebrated)birthday();else finish(true);return}
+ hide()
+}
+inside.onclick=e=>{
+ const b=e.target.closest('button');if(!b)return;
+ if(b.dataset.level!=null){reset(+b.dataset.level);return}
+ if(b.dataset.id!=null){let i=+b.dataset.id;show('profile',big(i)+'<h1>'+targets[i].name+'</h1><p>'+targets[i].line+'</p>'+btn('贴纸册','album'));return}
+ const act=b.dataset.act;
+ const actions={music:setMusic,back,guide:()=>hint(focus),next:()=>reset(level+1),retry:()=>reset(level,false,race),levels,speed:()=>reset(0,false,true),story:()=>reset(data.level,true),album,celebrate};
+ actions[act]?.()
+};
+veil.onclick=e=>{if(e.target===veil)back()};$('#close').onclick=back;
+$('#items').onclick=e=>{let b=e.target.closest('[data-id]');if(b)clue(+b.dataset.id)};
+$('#mission').onclick=()=>{if(mode==='play')levels()};$('#hint').onclick=()=>hint();$('#pause').onclick=pause;
+$('#book').onclick=()=>{if(mode==='play')album()};
+$('#sound').onclick=()=>{data.sound=!data.sound;unlock();mix();soundIcon();save();tone([523,784])};
+$('#full').onclick=async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else await document.documentElement.requestFullscreen()}catch{toast('当前浏览器不支持全屏')}};
+
+let pinch=0,lightX=0,lightY=0;
+function pair(){let [a,b]=pointers.values();return dist(a.x-b.x,a.y-b.y)}
+scene.onpointerdown=e=>{
+ if(paused||mode!=='play'||e.button!==0)return;
+ let a=e.clientX,b=e.clientY;lightX=a;lightY=b;
+ scene.setPointerCapture(e.pointerId);pointers.set(e.pointerId,{x:a,y:b,sx:a,sy:b,drag:false});
+ if(pointers.size>1){pinch=pair();pointers.forEach(p=>p.drag=true)}
+};
+scene.onpointermove=e=>{
+ if(paused)return;
+ lightX=e.clientX;lightY=e.clientY;
+ let p=pointers.get(e.pointerId);if(!p)return;
+ if(dist(lightX-p.sx,lightY-p.sy)>7)p.drag=true;
+ let dx=lightX-p.x,dy=lightY-p.y;p.x=lightX;p.y=lightY;
+ if(pointers.size===2){
+ let [a,b]=pointers.values(),now=pair();zoom(z*now/Math.max(pinch,1),(a.x+b.x)/2,(a.y+b.y)/2);pinch=now
+ }else if(p.drag){goal=null;reveal=0;x+=dx;y+=dy;limit()}
+};
+scene.onpointerup=e=>{
+ let p=pointers.get(e.pointerId);pointers.delete(e.pointerId);
+ if(p&&!p.drag&&dist(e.clientX-p.sx,e.clientY-p.sy)<=7)tap(e.clientX,e.clientY)
+};
+scene.onpointercancel=scene.onlostpointercapture=e=>pointers.delete(e.pointerId);
+scene.onwheel=e=>{e.preventDefault();if(!paused&&mode==='play')zoom(z*Math.exp(-e.deltaY*.0017),e.clientX,e.clientY)};
+$('#plus').onclick=()=>mode==='play'&&zoom(z*1.35);$('#minus').onclick=()=>mode==='play'&&zoom(z/1.35);
+window.onkeydown=e=>{
+ if(e.ctrlKey||e.metaKey||e.altKey)return;
+ if(e.key==='Escape'&&!e.repeat){paused?back():pause();return}
+ if(paused||mode!=='play')return;
+ if(e.key==='h'||e.key==='H'){if(!e.repeat)hint();return}
+ if(e.key==='+'||e.key==='=')zoom(z*1.22);
+ if(e.key==='-')zoom(z/1.22);
+ if(e.key==='0')resetView();
+ let pan={ArrowUp:[0,55],ArrowLeft:[55,0],ArrowRight:[-55,0],ArrowDown:[0,-55]}[e.key];
+ if(pan){e.preventDefault();goal=null;x+=pan[0];y+=pan[1];limit()}
+};
+window.onblur=()=>{pointers.clear();if(race)pause()};
+document.onvisibilitychange=()=>{if(document.hidden){pointers.clear();if(race)pause()}};
+function star(c,X,Y,s,col,t=0,n=4){
+ c.save();c.translate(X,Y);c.rotate(t);c.fillStyle=col;c.beginPath();
+ for(let i=0;i<n*2;i++){let d=s*(i%2?.38:1);c.lineTo(Math.sin(i*PI/n)*d,-Math.cos(i*PI/n)*d)}
+ c.closePath();c.fill();c.restore()
+}
+function circle(c,a,b,r){c.beginPath();c.arc(a,b,r,0,2*PI)}
+function glow(a,b,r,color){
+ let k=g.createRadialGradient(a,b,0,a,b,r);k.addColorStop(0,color);k.addColorStop(1,'#ffcc0000');g.fillStyle=k;g.fillRect(a-r,b-r,2*r,2*r)
+}
+const sparks=Array.from({length:42},()=>[rand(2720),rand(1530),rand(2*PI)]);
+function drawWorld(){
+ g.save();
+ if(x>0||y>0||x+2720*scale<W||y+1530*scale<H){
+ g.fillStyle='#285452';g.fillRect(0,0,W,H);g.fillStyle='#386260';for(let j=0;j<H;j+=24)for(let i=0;i<W;i+=24){if(i>x+6&&i<x+2720*scale-6&&j>y+6&&j<y+1530*scale-6)continue;g.fillRect(i+j%48*.25,j,3,3)}
+ }
+ g.translate(x,y);g.scale(scale,scale);g.drawImage(art,0,0);
+ const T=stage,night=level===5&&!race;
+ if(night&&mode!=='party'){
+ let a=(lightX-x)/scale,b=(lightY-y)/scale;
+ let light=g.createRadialGradient(a,b,75/scale,a,b,180/scale);
+ light.addColorStop(0,'#ffc9510f');light.addColorStop(1,'rgba(17,19,67,'+(.79-.09*hits.length)+')');
+ g.fillStyle=light;g.fillRect(0,0,2720,1530)
+ }
+ let burn=mode==='party';
+ glow(1122,27,(burn?320:105)+Math.sin(T*6)*16,'#fff675bc');
+ for(let [a,b] of [[200,327],[316,341],[261,370],[440,286],[138,378],[479,437],[549,463],[690,486],[617,472],[1499,139],[2059,126],[1971,195],[2023,185],[1308,866],[1419,856],[1192,856],[2118,1066]]){
+ let v=.6+.4*Math.sin(T*2+a);glow(a,b,23+v*(night?95:41),'#fff87ebb')
+ }
+ for(let [a,b,s] of sparks){
+ let v=Math.pow(Math.max(0,Math.cos(T*1.7+s)),3);if(v<.07)continue;
+ let X=a+Math.sin(T+s)*13,Y=b+Math.cos(.78*T+s)*18;
+ g.globalAlpha=v;glow(X,Y,27,'#ffde5d9c');star(g,X,Y,6+v*8,'#fffacf',.2)
+ }g.globalAlpha=1;
+ if(level===4&&!race){
+ for(let id of list){
+ if(hits.includes(id))continue;let p=getPos(id),o=targets[id],r=239;
+ g.save();g.translate(p.x,p.y);g.rotate(.16*Math.sin(T*4+id));
+ glow(0,0,145,'#ffe25ef0');g.shadowColor='#ffb012';g.shadowBlur=16;
+ g.drawImage(o.gold,-r/2,-r/2,r,r);g.restore();star(g,p.x+83,p.y-77,25,'#ffed65',T*.5,5)
+ }}
+ if(!race&&!burn)for(let id of hits){
+ let o=targets[id];g.save();g.translate(o.x+o.w*.29,o.y-o.h*.3);
+ let r=clamp(16/scale,18,38);g.lineWidth=r*.13;g.fillStyle='#3f9d65';g.strokeStyle='#fffada';circle(g,0,0,r);g.fill();g.stroke();
+ g.lineWidth=.24*r;g.lineCap='round';g.beginPath();g.moveTo(-.48*r,0);g.lineTo(-.12*r,.37*r);g.lineTo(.51*r,-.38*r);g.stroke();g.restore()
+ }
+ if(beacon&&beacon.until>stage){
+ let p=getPos(beacon.id),r=Math.max(p.w,p.h)*.65+14/scale+Math.sin(5*T)*6;
+ g.save();g.strokeStyle='#633210';g.lineWidth=8/scale;circle(g,p.x,p.y,r);g.stroke();g.strokeStyle='#ffe65b';g.lineWidth=5/scale;g.stroke();g.restore();
+ for(let i=0;i<5;i++)star(g,p.x+r*Math.cos(T+i*1.257),p.y+r*Math.sin(T+i*1.257),15/scale,'#fffad6',T)
+ }
+ g.restore()
+ if(burn){
+ let age=5.6-partyEnd+stage;
+ for(let i=0;i<5;i++){
+ let a=age-.4-i*.21;if(a<0)continue;
+ let size=Math.min(.222*W,.29*H),u=(i+.5)/5,px=W*(.5+(u-.5)*Math.min(1,H/W*1.45));
+ let py=H-size*.56-Math.abs(Math.sin(4.8*a))*.32*size+Math.pow(Math.max(0,1-1.7*a),2)*size*1.4;
+ g.save();g.translate(px,py);g.rotate(.15*Math.cos(4.8*a));g.shadowBlur=14;g.shadowColor='#532016aa';
+ g.drawImage(targets[i].sprite,-size/2,-size/2,size,size);g.restore()
+ }}
+}
+function effects(dt){
+ f.clearRect(0,0,W,H);
+ for(let p of particles){
+ p.life-=dt*(p.ring?2.5:1.24);if(p.life<=0)continue;f.globalAlpha=Math.min(1,p.life*1.5);
+ if(p.ring){f.strokeStyle='#fff5d4';f.lineWidth=3*unit;circle(f,p.x,p.y,(1-p.life)*36*unit);f.stroke();continue}
+ p.vy+=dt*380*unit;p.x+=p.vx*dt;p.y+=p.vy*dt;
+ star(f,p.x,p.y,p.size,p.color,p.rot+p.life*4,5)
+ }
+ f.globalAlpha=1;particles=particles.filter(p=>p.life>0);
+ for(let p of flights){
+ p.age+=dt;let v=Math.min(1,p.age/.83),k=clamp((v-.29)/.71,0,1)**2,s=unit*(80+Math.sin(v*PI)*91);
+ f.save();f.translate(p.X+(p.ex-p.X)*k,p.Y+(p.ey-p.Y)*k-93*unit*Math.sin(PI*v));f.rotate(.19*Math.sin(v*PI*2));f.drawImage(p.o.sprite,-s/2,-s/2,s,s);f.restore()
+ }
+ flights=flights.filter(p=>p.age<.83)
+}
+let prev=0;
+function frame(ms){
+ let real=(ms-prev)/1000,dt=Math.min(.05,real);prev=ms;
+ if(!paused){
+ stage+=dt;if(level===4)for(let i of list){let o=targets[i];if(stage>=o.freeze)o.clock+=dt*(W/H<1 ? .55 : .78)}
+ if(goal){
+ let k=1-Math.exp(-dt*8);z+=(goal.z-z)*k;scale=z*base;
+ let cy=($('#nav').getBoundingClientRect().bottom+ui.getBoundingClientRect().top)/2;
+ x+=(W/2-scale*goal.x-x)*k;y+=(cy-scale*goal.y-y)*k;limit();
+ if(Math.abs(goal.z-z)<.0001&&stage>(beacon?.until||0))goal=null
+ }
+ if(mode==='ending'&&stage>=reveal)finish();
+ if(mode==='play'&&reveal&&stage>reveal){resetView();reveal=0}
+ if(race&&mode==='play'){left=Math.max(0,left-real);updateProgress();if(!left)speedEnd()}
+ if(mode==='party'){
+ if(fire<=stage){addBurst(.14*W+rand(.72*W),.1*H+rand(.56*H),65,1.65);fire=stage+.38}
+ if(stage>partyEnd)birthday()
+ }
+ drawWorld()
+ }
+ effects(dt);requestAnimationFrame(frame)
+}
+let partyEnd=0,celebrated=false;
+
+art.onload=()=>{
+ for(let o of targets){o.sprite=sticker(o,false);if(o.id>=20&&o.id<25)o.gold=sticker(o,false,true);o.pic=o.sprite.toDataURL();if(o.id>=10&&o.id<15)o.dark=sticker(o,true).toDataURL()}
+ resize();lightX=W/2;lightY=H*.42;reset(data.level,true);ready=true;$('#loading').remove();window.onresize=resize;requestAnimationFrame(frame)
+};
+art.onerror=()=>{ $('#loading').innerHTML='<p style="color:#fff4db">地图加载失败</p><button class="pill" onclick="location.reload()">重新加载</button>' };
+art.src="world.jpg";
+</script></body></html>
+
