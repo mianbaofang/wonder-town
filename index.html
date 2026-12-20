@@ -547,6 +547,7 @@ function resetView(){scale=base;x=(W-art.width*scale)/2;y=(H-56-art.height*scale
 function bound(){const w=art.width*scale,h=art.height*scale;x=w<W?(W-w)/2:clamp(x,W-w,0);y=h<H-56?(H-56-h)/2:clamp(y,H-56-h,0);dirty=true}
 function zoom(f,a=W/2,b=(H-56)/2){if(!view)return;let s=clamp(scale*f,base,base*8);x=a+(x-a)*s/scale;y=b+(y-b)*s/scale;scale=s;bound()}
 function gallery(on){
+ if(on){flights=[];particles=[];f.clearRect(0,0,W,H)}
  view=on;document.body.classList.toggle('view',on);$('#leave').hidden=!on;hide();resize();mix();
  if(!on&&mode==='result')return race?speedEnd():finish(true)
 }
