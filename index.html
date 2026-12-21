@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
-<meta name="description" content="根据佑綝小朋友的绘画作品改编。穿过九幅画，追回45张会飞的贴纸，点亮小镇生日夜。"><meta name="theme-color" content="#285452"><link rel="icon" href="data:,"><title>奇妙寻宝镇 · 九幅画的生日冒险</title>
+<meta name="description" content="和 Yolanda 一起探索她笔下的奇幻世界。根据佑綝的九幅绘画作品改编。"><meta name="theme-color" content="#285452"><link rel="icon" href="data:,"><title>奇妙寻宝镇 · 和 Yolanda 一起探索她笔下的奇幻世界</title>
 <!-- Copyright 2018 The ZCOOL KuaiLe Project Authors (https://github.com/googlefonts/zcool-kuaile)
 
 This Font Software is licensed under the SIL Open Font License, Version 1.1.
@@ -199,12 +199,79 @@ nav{gap:5rem;right:10rem;top:max(21rem,env(safe-area-inset-top))}
 @media(max-height:360px) and (orientation:landscape){#brand:after{display:none}#rule{font-size:13px;padding:7px}#tray{padding:5px 5px 6px;gap:4px}.disc{width:36px;height:36px}.item{font-size:11px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 
+#shade{display:none}
+#art{grid-template-rows:auto auto;align-content:center;gap:1px}
+#art svg{width:.72em;height:.72em}
+#art span{font:700 clamp(9px,10rem,13px)/1 system-ui,sans-serif}
+#sheet{animation:fade-in .18s ease-out both}
+@keyframes fade-in{from{opacity:.55}to{opacity:1}}
+#art-caption,#signal{
+ position:fixed;left:50%;transform:translateX(-50%)!important;margin:0;
+ white-space:nowrap;z-index:1;
+}
+#art-caption{
+ font:600 12px/1.3 system-ui,sans-serif;color:#fff2cc;
+ padding:5px 12px;border-radius:16px;background:#162e32;pointer-events:none;
+}
+#signal{
+ min-width:102px;min-height:42px;padding:4px 18px 6px;color:#fff4d4;
+ background:#5c393b;border-color:#291e28;box-shadow:0 3px #211b24;
+}
+#signal::before{
+ content:'';display:inline-block;width:10px;height:10px;margin-right:8px;
+ border:1.5px solid currentColor;border-radius:50%;background:#e79c84;
+}
+#signal.green{background:#e7f69d;color:#23452f;border-color:#223a27}
+#signal.green::before{background:#45b966}
+body:is(.view,.party) :is(#signal,#art-caption){display:none}
+#gallery-tray{
+ position:fixed;bottom:0;left:0;right:0;display:grid;
+ grid-template-columns:44px max-content 44px;justify-content:center;gap:4px 8px;
+ padding:5px 6px max(7px,env(safe-area-inset-bottom));
+ background:#153432;color:#fff1cc;z-index:1;
+}
+#gallery-title{grid-column:1/-1;text-align:center;font:600 13px/1.4 system-ui,sans-serif}
+#gallery-tray button{
+ position:relative;inset:auto;transform:none!important;min-height:40px;
+ border:1px solid #ded1a8;border-radius:22px;color:#fff1cc;background:#254744;
+ font:600 14px system-ui,sans-serif;padding:4px 12px;box-shadow:none;
+}
+#gallery-tray button:is(#gallery-prev,#gallery-next){font-size:24px;line-height:1}
+.view #zoom{z-index:2;bottom:max(12px,env(safe-area-inset-bottom))}
+.level img{object-fit:contain;background:#284644}
+@media(max-width:360px){
+ #brand{width:35vw}
+ #rule{font-size:13px}
+}
+@media(max-width:410px){.view #zoom{bottom:calc(78px + env(safe-area-inset-bottom))}}
+@media(orientation:landscape) and (max-height:560px){
+ #tray{
+  left:auto;right:max(10px,env(safe-area-inset-right));top:54px;bottom:auto;transform:none;
+  width:clamp(164px,25vw,226px);display:grid;gap:5px;padding:8px 9px 10px;
+ }
+ #mission{width:100%;border:0;min-height:60px;padding:2px 40px 0 0}
+ #flag{position:static;min-width:0;transform:none}
+ #items{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px 2px}
+ #items .item{width:100%;min-width:0}
+ #hint{position:absolute;top:12px;right:7px;margin:0}
+ #rule{left:44%}
+ #toast{bottom:12px;left:30%}
+}
+
 </style></head>
 <body><div id="loading" style="position:fixed;inset:0;z-index:30;display:grid;place-content:center;background:#285452;color:#ffe9a4;text-align:center;font-size:22px">✦　奇妙寻宝镇　✦<p style="color:#fff4db;font-size:16px">正在展开小镇地图…</p></div>
-<canvas id="scene" aria-label="寻宝地图，拖动探索，点一下寻找下方伙伴"></canvas><div id="shade"></div>
+<canvas id="scene" aria-label="游戏画面"></canvas><div id="shade"></div>
 <button id="brand" aria-label="作品介绍"></button>
 <nav id="nav"></nav>
-<div id="zoom"></div><button id="rule"></button><button id="leave" hidden>返回游戏</button>
+<div id="art-caption" hidden></div>
+<button id="signal" class="pill" hidden>发车</button>
+<div id="zoom"></div><button id="rule"></button>
+<div id="gallery-tray" hidden>
+  <div id="gallery-title"></div>
+  <button id="gallery-prev" aria-label="上一幅">‹</button>
+  <button id="leave">返回游戏</button>
+  <button id="gallery-next" aria-label="下一幅">›</button>
+</div>
 <section id="tray" class="paper">
 <button id="mission" title="关卡地图"><span id="flag"></span><span id="name"></span><span id="progress"><span class="track"><div id="bar"></div></span><span id="num"></span></span></button>
 <div id="items"></div><button id="hint" title="提示 H" aria-label="提示"><span class="hint"></span>提示</button></section>
@@ -250,8 +317,8 @@ const rows=[
 const maps=["map0.jpg", "map1.jpg", "map2.jpg", "map3.jpg", "map4.jpg", "map5.jpg", "map6.jpg", "map7.jpg", "map8.jpg"],thumbs=["small0.jpg", "small1.jpg", "small2.jpg", "small3.jpg", "small4.jpg", "small5.jpg", "small6.jpg", "small7.jpg", "small8.jpg"];
 const chapters=[
 ['生日大逃跑','童话小镇','追上飞舞的贴纸','只点下方五位客人。别被来凑热闹的黑猫和苹果骗了！','小象把请柬装进箱子。咦，地址写在云上？'],
-['云梯猫屋','东方雅致手绘','跟着红箭头依次点','按下方从左到右的顺序，追上五位在云间起落的伙伴。','猫屋的两架梯子，竟然都通往同一座车站。'],
-['猫咪夜车','微缩雕塑偶电影','进了金色检票区再点','贴纸坐着夜车经过。等它的中心进入金色区域，再点它检票。错过会再来。','末班车开进了一本剪纸书。'],
+['云梯猫屋','东方雅致手绘','从光点出发，沿虚线划','按住发光的圆点，沿虚线划过拐角，走到下一站。一共五段，松手后可以从上一站继续。','猫屋的两架梯子，竟然都通往同一座车站。'],
+['猫咪夜车','微缩雕塑偶电影','列车进站，按绿灯发车','看列车沿画里的轨道驶来。车到金圈时，下方按钮会亮起。点发车或按空格，让乘客出发。错过可以等下一趟。','末班车开进了一本剪纸书。'],
 ['纸片乐园','手工剪纸拼贴动画风','认剪影 · 抓搭档','下方亮起的是剪影。找到外形相同的彩色飞行贴纸，点它配对。','纸星星一抖，抖出了一场流星雨。'],
 ['流星邮局','复古几何水粉','接住下落的星邮','左右拖动底部的接星篮，接住正在下落的贴纸。点画面也能移动篮子。','最后一封信软乎乎的，原来是黏土做的。'],
 ['黏土泡泡岛','手工雕塑黏土定格动画风','按住泡泡 · 蓄满一圈','按住一位伙伴约半秒，等金圈合拢再松手。泡泡会慢下来，手指可以跟着走。','泡泡破了，一颗种子掉进了河里。'],
@@ -273,6 +340,7 @@ const cuts=[
 const $=s=>document.querySelector(s), scene=$('#scene'),g=scene.getContext('2d'), fx=$('#fx'),f=fx.getContext('2d'),artBox={};let art;
 const PI=Math.PI,rand=n=>Math.random()*n,clamp=(x,a,b)=>Math.max(a,Math.min(x,b)),dist=Math.hypot;
 const shapes={
+art:'<rect x="4" y="5" width="24" height="22" rx="4" fill="#fff9df"/><circle cx="20" cy="12" r="2.5" fill="#f3b33c" stroke-width="1.6"/><path d="M5 24l8-9 5 5 3-3 6 7" fill="#83c7a8"/>',
 book:'<path fill="#ea6447" d="M5 7Q5 4 9 4H26V26H8Q5 26 5 23Z"/><path fill="#fff1bc" d="M26 22H9Q4 23 6 27Q7 29 10 29H27L26 26Z"/><path d="M10 5V21" stroke-width="1.5"/><path fill="#ffde58" stroke-width="1.6" d="M18 7L20 11L24 12L21 15L21 19L18 17L14 19L15 15L12 12L16 11Z"/>',
 sound:'<path fill="#fba83b" d="M3 12H9L17 5V27L9 21H3Z"/><path d="M22 11Q27 16 22 21M26 6Q35 16 26 26" stroke-width="3"/>',
 mute:'<path fill="#b99f84" d="M3 12H9L17 5V27L9 21H3Z"/><path d="M22 12L30 20M22 20L30 12" stroke-width="3"/>',
@@ -282,7 +350,10 @@ plus:'<path d="M4 16H28M16 4V28" stroke-width="4"/>',minus:'<path d="M4 16H28" s
 close:'<path d="M5 5L27 27M27 5L5 27" stroke-width="4"/>',
 bulb:'<g stroke-width="1.9"><path fill="#fff6ae" d="M12 23C12 20 7 18 7 13A9 9 0 1 1 25 13C25 18 20 20 20 23Z"/><path d="M13 14L16 17L19 14M16 17V22M2 6L4 8M1 15H3M30 6L28 8M29 15H31M16 0V1"/><path fill="#81c6b4" d="M12 23H20V27L17 30H15L12 27Z"/><path d="M12 26H20"/></g>'};
 function icon(k){return '<svg viewBox="0 0 32 32" aria-hidden="true">'+shapes[k]+'</svg>'}
-$('#nav').innerHTML=['book','sound','full','pause'].map((k,i)=>'<button class="coin" id="'+k+'" title="'+['贴纸册','声音','全屏','暂停与选关'][i]+'">'+icon(k)+'</button>').join('');
+$('#nav').innerHTML=['art','book','sound','full','pause'].map((k,i)=>{
+ const label=['看画','贴纸册','声音','全屏','暂停与选关'][i];
+ return '<button class="coin" id="'+k+'" title="'+label+'" aria-label="'+label+'">'+icon(k)+(k==='art'?'<span>看画</span>':'')+'</button>';
+}).join('');
 $('#zoom').innerHTML='<button title="放大" id="plus">'+icon('plus')+'</button><button title="缩小" id="minus">'+icon('minus')+'</button>';
 $('#close').innerHTML=icon('close');$('.hint').innerHTML=icon('bulb');
 function logo(){
@@ -425,6 +496,188 @@ function effects(dt){
  }
  flights=flights.filter(p=>p.age<.83)
 }
+const artCaption = $('#art-caption');
+const signal = $('#signal');
+const galleryTray = $('#gallery-tray');
+let painting, galleryArt, galleryIndex, galleryRequest = 0;
+let tracing = null;
+
+// Waypoints follow landmarks in the cat house painting.
+const cloudRoute = [
+ [[.12,.76],[.12,.53],[.26,.53]],
+ [[.26,.53],[.33,.41],[.33,.14]],
+ [[.33,.14],[.49,.14],[.60,.26]],
+ [[.60,.26],[.60,.44],[.76,.44]],
+ [[.76,.44],[.76,.61],[.91,.61]]
+];
+
+function layoutPainting(sideTray){
+ const inset = W > H ? 12 : 6;
+ const footer = level === 2 && !sideTray ? 48 : 23;
+ const ratio = Math.min((box.w - 2 * inset) / art.width, Math.max(40, box.h - footer - 10) / art.height);
+ const w = art.width * ratio, h = art.height * ratio;
+ painting = {x: box.l + (box.w - w) / 2, y: box.t + (box.h - footer - h) / 2, w, h};
+ const footerY = painting.y + h + 5;
+ artCaption.style.top = footerY + 'px';
+ artCaption.style.left = (painting.x + w/2) + 'px';
+ const tray = ui.getBoundingClientRect();
+ signal.style.top = (sideTray?Math.min(H-49,tray.bottom+7):footerY) + 'px';
+ signal.style.left = (sideTray?tray.left+tray.width/2:painting.x+w/2) + 'px';
+ artCaption.hidden=race||(level===2&&!sideTray);
+}
+
+function paintPoint(u,v){
+ return {x:painting.x + u * painting.w, y:painting.y + v * painting.h};
+}
+
+function openingArea(){
+ const l=Math.max(box.l,painting.x-42);
+ const t=Math.max(box.t,painting.y-42);
+ const right=Math.min(box.l+box.w,painting.x+painting.w+42);
+ const bottom=Math.min(box.t+box.h,painting.y+painting.h-4);
+ return {l,t,w:right-l,h:bottom-t};
+}
+
+function drawPainting(){
+ const background = g.createLinearGradient(0,0,W,H);
+ background.addColorStop(0,'#274d49');
+ background.addColorStop(1,'#162e32');
+ g.fillStyle=background;
+ g.fillRect(0,0,W,H);
+ const {x,y,w,h}=painting;
+ g.save();
+ g.shadowColor='#091f21a8';
+ g.shadowBlur=18;
+ g.shadowOffsetY=6;
+ g.fillStyle='#f4dfab';
+ g.fillRect(x-3,y-3,w+6,h+6);
+ g.restore();
+ g.drawImage(art,x,y,w,h);
+}
+
+function routePoints(index=hits.length){
+ return cloudRoute[index]?.map(([u,v])=>paintPoint(u,v));
+}
+
+function segmentDistance(x,y,a,b){
+ const dx=b.x-a.x,dy=b.y-a.y;
+ const f=clamp(((x-a.x)*dx+(y-a.y)*dy)/(dx*dx+dy*dy),0,1);
+ return dist(x-a.x-f*dx,y-a.y-f*dy);
+}
+
+function beginTrace(e){
+ const start=routePoints()?.[0];
+ if(!start)return;
+ if(dist(e.clientX-start.x,e.clientY-start.y)>27){
+  toast('从发光的圆点出发',900);
+  return;
+ }
+ tracing={pointer:e.pointerId,point:0,x:start.x,y:start.y};
+}
+
+function moveTrace(e){
+ if(mode!=='play'||tracing?.pointer!==e.pointerId)return;
+ const points=routePoints(),a=points[tracing.point],b=points[tracing.point+1];
+ const x=e.clientX,y=e.clientY;
+ const tolerance=clamp(Math.min(painting.w,painting.h)*.067,13,24)+(stage<slow?9:0);
+ if(dist(x-b.x,y-b.y)<tolerance*.8){
+  tracing.point++;
+  tracing.x=b.x;tracing.y=b.y;
+  if(tracing.point===points.length-1){
+   found(current());
+   tracing=mode==='play'?{pointer:e.pointerId,point:0,x:b.x,y:b.y}:null;
+  }
+ }else if(segmentDistance(x,y,a,b)<tolerance){
+  tracing.x=x;tracing.y=y;
+ }else{
+  tracing=null;
+  toast('沿虚线走，再从发光的圆点出发',1150);
+ }
+}
+
+function drawRoute(){
+ g.save();
+ g.lineCap='round';g.lineJoin='round';
+ for(let i=0;i<cloudRoute.length;i++){
+  const points=routePoints(i),active=i===hits.length;
+  if(i>hits.length)break;
+  function stroke(color,width,dash=[]){
+   g.beginPath();
+   points.forEach(({x,y},j)=>j?g.lineTo(x,y):g.moveTo(x,y));
+   g.strokeStyle=color;g.lineWidth=width;g.setLineDash(dash);g.stroke();g.setLineDash([]);
+  }
+  stroke('#233730bd',active?7:5);
+  stroke(active?'#ffe7a3':'#91e6b8',active?3.5:2.4,active?[4,7]:[]);
+  const end=points.at(-1);
+  circle(g,end.x,end.y,active?8:4);
+  g.fillStyle=active?'#fff1ba':'#91e6b8';g.fill();
+  if(!active)continue;
+  const first=points[0],cursor=tracing||first;
+  if(tracing){
+   g.beginPath();g.moveTo(first.x,first.y);
+   points.slice(1,tracing.point+1).forEach(({x,y})=>g.lineTo(x,y));
+   g.lineTo(cursor.x,cursor.y);g.strokeStyle='#fff1ba';g.lineWidth=5;g.stroke();
+  }
+  if(!tracing)glow(first.x,first.y,28,'#ffdf82');
+  circle(g,cursor.x,cursor.y,10);
+  g.fillStyle='#fff7d1';g.fill();g.strokeStyle='#5d3c23';g.lineWidth=2;g.stroke();
+  star(g,cursor.x,cursor.y,7,'#c96a25',0,5);
+ }
+ g.restore();
+}
+
+const trackY = u => .425 - .14 * Math.cos(u * PI * 2);
+function trainPosition(){
+ const u=.07+.86*frac(clock*(.30+hits.length*.018));
+ const threshold=stage<slow?.12:Math.max(.078,.105-.006*hits.length);
+ return {...paintPoint(u,trackY(u)),lit:Math.abs(u-.70)<threshold,u};
+}
+
+function launchTrain(){
+ if(level!==2||paused||view||mode!=='play')return;
+ if(!trainPosition().lit){
+  if(stage-lastHit>.26)wrong('等车开进金圈，再按发车');
+  return;
+ }
+ found(current());
+ clock=0;
+}
+
+function drawTrain(){
+ const station=paintPoint(.70,trackY(.70));
+ const p=trainPosition();
+ const size=clamp(painting.h*.12,17,32);
+ const id=current();
+ signal.classList.toggle('green',id!=null&&p.lit);
+ g.save();
+ g.lineWidth=2.5;
+ if(id!=null){
+  g.beginPath();
+  for(let i=0;i<=40;i++){
+   const u=.07+.86*i/40,point=paintPoint(u,trackY(u));
+   if(i===0)g.moveTo(point.x,point.y);else g.lineTo(point.x,point.y);
+  }
+  g.strokeStyle='#183136cc';g.stroke();
+  g.setLineDash([3,6]);g.strokeStyle='#ffe5ad9e';g.stroke();g.setLineDash([]);
+ }
+ circle(g,station.x,station.y,size*.98);
+ g.fillStyle=p.lit?'#65dc8da8':'#301d2899';g.fill();
+ g.strokeStyle=p.lit?'#e1ffc8':'#ffdc77';g.stroke();
+ if(id!=null){
+  g.translate(p.x,p.y);
+  g.fillStyle='#f9c57d';g.strokeStyle='#492f30';
+  g.beginPath();g.roundRect(-size,-size*.63,2*size,1.23*size,7);g.fill();g.stroke();
+  g.drawImage(targets[id].sprite,-size*.78,-size*.96,1.56*size,1.56*size);
+  for(const wheel of [-.58,.58]){
+   circle(g,wheel*size,.65*size,size*.18);g.fillStyle='#492f30';g.fill();
+  }
+ }
+ g.restore();
+}
+
+signal.onclick=launchTrain;
+$('#art').onclick=()=>{if(!paused&&mode==='play')gallery(true)};
+
 const rule=$('#rule'),targets=[],loader=$('#loading');
 const sumStars=()=>data.stars.reduce((a,b)=>a+(b||0),0),doneCount=()=>data.stars.filter(Boolean).length;
 let box,R,view=false,basket=.5,held=null,selected=-1,phase=0,clock=0,slow=0,mark=-1,until=0,order=[],prev=0,serial=0,partyEnd=0,playing=false,dirty=true,extras=[],dest=[],shown=-1;
@@ -432,12 +685,16 @@ const mod=(x,n)=>((x%n)+n)%n,frac=t=>mod(t,1),wave=t=>.5+.5*Math.sin(t),remainin
 function shuffle(a){for(let i=a.length-1;i>0;i--){let j=Math.floor(rand(i+1));[a[j],a[i]]=[a[i],a[j]]}return a}
 function layout(){
  const br=el=>el.getBoundingClientRect(),top=Math.max(br(rule).bottom,br($('#nav')).bottom,br($('#brand')).bottom)+6;
- const bottom=br(ui).top-(W>H?16:6),side=Math.max(7,br($('#brand')).left-3,W-br($('#nav')).right-3);
- box={l:side,t:top,w:W-2*side,h:Math.max(92,bottom-top)};
+ const sideTray=matchMedia('(orientation:landscape) and (max-height:560px)').matches;
+ const bottom=sideTray?H-10:br(ui).top-(W>H?16:6);
+ const side=Math.max(7,br($('#brand')).left-3,W-br($('#nav')).right-3);
+ const right=sideTray?br(ui).left-10:W-side;
+ box={l:side,t:top,w:right-side,h:Math.max(92,bottom-top)};
  R=clamp(Math.min(box.w*.085,box.h*.123),21,57);
+ if(level===0&&!race)R=Math.min(R,40);
  document.body.style.setProperty('--toast',(H-bottom+3)+'px');
- if(art){base=Math.min(W/art.width,(H-62)/art.height);if(view)resetView()}
- held=null;dirty=true
+ if(art){if(view)resetView();else layoutPainting(sideTray)}
+ held=null;tracing=null;dirty=true
 }
 function makeSticker(id,name,path,w,h,source){
  let points=path.match(/[0-9]+/g).map(Number),xs=points.filter((v,i)=>i%2===0),ys=points.filter((v,i)=>i%2===1);
@@ -466,13 +723,14 @@ async function reset(l,restore=false,speed=false){
  hits=mem?[...mem.hits]:[];used=mem?.used||0;order=mem?[...mem.order]:[...list];
  if(!mem&&[3,6,8].includes(l))shuffle(order);
  if(race){extras=[55,59,60];list=shuffle([...list,64,68]).slice(0,5)}
- selected=mark=-1;slow=stage=clock=phase=score=chain=miss=0;shown=-1;lastHit=-20;left=60;basket=.5;particles=[];flights=[];held=null;
+ selected=mark=-1;slow=stage=clock=phase=score=chain=miss=0;shown=-1;lastHit=-20;left=60;basket=.5;particles=[];flights=[];held=tracing=null;
+ galleryTray.hidden=true;galleryRequest++;
  storeProgress();hud();resize();prev=performance.now();
  if(!playing){playing=true;requestAnimationFrame(frame)}
  if(hits.length===5)finish(true);
 }
 function tile(id,done=false,album=false){
- let o=targets[id],next=!album&&!race&&[1,3].includes(level)&&id===current(),mask=!album&&level===3&&!done;
+ let o=targets[id],next=!album&&!race&&[1,2,3].includes(level)&&id===current(),mask=!album&&level===3&&!done;
  if(!o)return '<span class="item locked"><span class="disc">?</span>未收集</span>';
  return '<button data-id="'+id+'" class="item '+(done?'done ':'')+(next||(!album&&id===selected)?'next':'')+'"><span class="disc"><img draggable="false" alt="" src="'+(mask?o.dark:o.pic)+'"></span>'+(mask?'剪影'+(id%5+1):o.name)+'</button>'
 }
@@ -481,11 +739,14 @@ function progress(){
 }
 function hud(){
  $('#name').textContent=race?'闪电追逐':chapters[level][0];$('#hint').hidden=race;
+ signal.hidden=level!==2||hits.length===5;
+ artCaption.textContent=chapters[level][1];
  $('#items').innerHTML=list.map(i=>tile(i,hits.includes(i))).join('');progress();instructions();
  dest=[...document.querySelectorAll('#items button')].map(b=>b.getBoundingClientRect())
 }
 function instructions(){
  let s=race?'只点下方同款 · 点错扣 2 秒':chapters[level][2];
+ if(level===1&&tracing)s='沿虚线划到下一站';
  if(level===6)s=stage-phase<2?'记住金圈里的伙伴':'哪片叶子是它？';
  if(level===7&&selected>=0)s='点下方同款口袋';
  if(level===8)s=memory()?'记住亮起的顺序':'轮到你了 · 还剩 '+sequence().length+' 个';
@@ -495,12 +756,15 @@ const sequence=()=>remaining().slice(0,(hits.length<2?2:5)-hits.length);
 const memory=()=>level===8&&stage-phase<.4+sequence().length*.87;
 function active(){return [...list.filter(i=>!hits.includes(i)),...extras]}
 function position(id){
+ if(level===1){
+  const i=order.indexOf(id),[u,v]=cloudRoute[i].at(-1);
+  return {id,...paintPoint(u,v),u,v,lit:true};
+ }
+ if(level===2)return {id,...trainPosition(),v:0,leaf:false};
  const slot=[...list,...extras].indexOf(id),t=clock,n=5+extras.length,i=slot,ang=i*2*PI/n;
  let u,v,lit=false,leaf=false;
  switch(level){
  case 0:{const a=ang+t*(race?.73:.43);u=.5+(.39+.07*Math.cos(3*a+t))*Math.cos(a);v=.5+(.39+.09*Math.sin(t*1.4+ang))*Math.sin(a);break}
- case 1:u=(i+.5)/5+.08*Math.sin(t*1.6+ang);v=.08+.84*wave(t*1.1+ang*2);if(box.w<box.h)[u,v]=[v,u];break;
- case 2:u=frac(t*.138+i/5);v=.5+.35*Math.sin(2*PI*u+i*2.5);lit=Math.abs(u-.5)<.145;break;
  case 3:u=.5+.43*Math.sin(ang+t*.91);v=.5+.42*Math.sin(ang*2+t*1.19);break;
  case 4:u=.09+i*.205+.085*Math.sin(ang+t*1.67);v=frac(i*.4+t*.206);break;
  case 5:u=.5+.42*Math.sin(ang+t*.71);v=.5+.37*Math.cos(ang+t*.71)+.08*Math.sin(4*t+ang);break;
@@ -508,7 +772,8 @@ function position(id){
  case 7:u=.5+.47*Math.sin(t*(.7+.067*i)+ang);v=.10+i*.20+.085*Math.sin(2*t+ang);if(box.w>box.h)[u,v]=[v,u];break;
  case 8:{const a=ang+.45*Math.sin(t*.95)+t*.43;u=.5+.42*Math.sin(a);v=.5+.41*Math.cos(a);lit=memory()&&sequence()[Math.floor((stage-phase-.3)/.87)]===id;break}
  }
- const px=box.l+R+(box.w-2*R)*u,py=box.t+R+(box.h-2*R-(level===4?R*.55:0))*v;
+ const area=level===0&&!race?openingArea():box;
+ const px=area.l+R+(area.w-2*R)*u,py=area.t+R+(area.h-2*R-(level===4?R*.55:0))*v;
  return {id,x:px,y:py,u,v,lit,leaf}
 }
 function getPos(id){return position(id)}
@@ -516,7 +781,8 @@ function hint(){
  if(race||mode!=='play'||paused||view)return;
  if(stage<slow)return;used++;storeProgress();mark=current();slow=stage+5;until=stage+5;
  if(level===8)phase=stage-5;
- tone([494,740,988]);toast(level===4?'对准金圈下方接住它':'慢动作！跟着金圈走',1250)
+ const tip={1:'沿着虚线划，手指可以稍微偏一点',2:'列车慢下来，等发车按钮变绿',4:'对准金圈下方接住它'};
+ tone([494,740,988]);toast(tip[level]||'慢动作！跟着金圈走',1250)
 }
 function wrong(msg){chain=0;miss++;tone([276,196],.075);if(race){left=Math.max(0,left-2);toast('−2 秒',600)}else toast(msg,1050)}
 function found(id){
@@ -524,7 +790,7 @@ function found(id){
  const o=targets[id],p=position(id),target=$('#items [data-id="'+id+'"] .disc').getBoundingClientRect();
  chain=stage-lastHit<3.5?chain+1:1;lastHit=stage;mark=-1;selected=-1;slow=0;held=null;
  flights.push({o,X:p.x,Y:p.y,ex:target.x+target.width/2,ey:target.y+target.height/2,age:0});addBurst(p.x,p.y);tone([523,659,784,1047].map(a=>a*Math.pow(1.05946,Math.min(6,chain-1))),.06);
- if(chain>=2&&![6,8].includes(level))toast(chain+' 连击！',620);
+ if(chain>=2&&![1,2,6,8].includes(level))toast(chain+' 连击！',620);
  if(race){score++;let j=list.indexOf(id),k=Math.floor(rand(extras.length));[extras[k],list[j]]=[id,extras[k]]}
  else{
  hits.push(id);if(!data.owned.includes(id)){data.owned.push(id);$('#book').classList.add('dot')}
@@ -537,27 +803,42 @@ function pick(p){
  if(!p){if(race)wrong('');else if(++miss%4===0)toast('点上方规则查看玩法');return}
  const id=p.id;
  if(extras.includes(id))return wrong('看看下方，谁才是客人？');
- if([1,3].includes(level)&&id!==current())return wrong(level===1?'先追红箭头指的那位':'再看看剪影的形状');
- if(level===2&&!p.lit)return wrong('等它进入金色区域');
+ if(level===3&&id!==current())return wrong('再看看剪影的形状');
  if(level===6){if(!p.leaf)return toast('等它变成叶子',600);if(id!==current()){phase=stage;return wrong('再看一次！')}}
  if(level===8){if(memory())return;if(id!==current()){phase=stage;shown=-1;return wrong('再看一次顺序！')}}
  found(id)
 }
-function resetView(){scale=base;x=(W-art.width*scale)/2;y=(H-56-art.height*scale)/2;dirty=true}
-function bound(){const w=art.width*scale,h=art.height*scale;x=w<W?(W-w)/2:clamp(x,W-w,0);y=h<H-56?(H-56-h)/2:clamp(y,H-56-h,0);dirty=true}
-function zoom(f,a=W/2,b=(H-56)/2){if(!view)return;let s=clamp(scale*f,base,base*8);x=a+(x-a)*s/scale;y=b+(y-b)*s/scale;scale=s;bound()}
+function galleryHeight(){return galleryTray.getBoundingClientRect().top-8}
+function resetView(){const h=galleryHeight();base=Math.min((W-10)/galleryArt.width,h/galleryArt.height);scale=base;x=(W-galleryArt.width*scale)/2;y=(h-galleryArt.height*scale)/2;dirty=true}
+function bound(){const w=galleryArt.width*scale,h=galleryArt.height*scale,a=galleryHeight();x=w<W?(W-w)/2:clamp(x,W-w,0);y=h<a?(a-h)/2:clamp(y,a-h,0);dirty=true}
+function zoom(f,a=W/2,b=galleryHeight()/2){if(!view)return;let s=clamp(scale*f,base,base*8);x=a+(x-a)*s/scale;y=b+(y-b)*s/scale;scale=s;bound()}
+function galleryLabel(){
+ $('#gallery-title').textContent=(galleryIndex+1)+' / 9　'+chapters[galleryIndex][0]+' · 佑綝';
+}
+async function browsePaintings(delta){
+ if(!view)return;
+ const request=++galleryRequest,index=mod(galleryIndex+delta,9);
+ const image=new Image();
+ image.src=maps[index];
+ try{await image.decode()}catch{if(view&&request===galleryRequest)toast('这幅画暂未加载，请再试一次');return}
+ if(!view||request!==galleryRequest)return;
+ galleryArt=image;galleryIndex=index;galleryLabel();pointers.clear();resetView();
+}
 function gallery(on){
- if(on){flights=[];particles=[];f.clearRect(0,0,W,H)}
- view=on;document.body.classList.toggle('view',on);$('#leave').hidden=!on;hide();resize();mix();
+ if(on){flights=[];particles=[];f.clearRect(0,0,W,H);galleryArt=art;galleryIndex=level;galleryLabel()}
+ galleryRequest++;
+ view=on;document.body.classList.toggle('view',on);galleryTray.hidden=!on;hide();resize();mix();
  if(!on&&mode==='result')return race?speedEnd():finish(true)
 }
 function pair(){let [a,b]=pointers.values();return dist(a.x-b.x,a.y-b.y)}
 function pocket(id,X,Y){const rect=$('#items [data-id="'+id+'"]').getBoundingClientRect();return X>rect.left-4&&X<rect.right+4&&Y>rect.top-18&&Y<rect.bottom+15}
 function steer(X){basket=clamp((X-box.l)/box.w,0,1)}
 scene.onpointerdown=e=>{
- if(paused||mode!=='play'||e.button!==0)return;
+ if(paused||(!view&&mode!=='play')||e.button!==0)return;
  const X=e.clientX,Y=e.clientY;scene.setPointerCapture(e.pointerId);
  if(view){pointers.set(e.pointerId,{x:X,y:Y});return}
+ if(level===1){if(!tracing)beginTrace(e);return}
+ if(level===2)return;
  if(held)return;
  if(level===4){steer(X);return}
  const p=nearest(X,Y);
@@ -569,19 +850,22 @@ scene.onpointermove=e=>{
  if(paused)return;const X=e.clientX,Y=e.clientY;
  if(view){const p=pointers.get(e.pointerId);if(!p)return;const d=pointers.size===2?pair():0;
  x+=X-p.x;y+=Y-p.y;p.x=X;p.y=Y;if(d){const [a,b]=pointers.values();zoom(pair()/d,(a.x+b.x)/2,(a.y+b.y)/2)}else bound();return}
+ if(level===1){moveTrace(e);return}
  if(level===4&&(e.buttons||e.pointerType==='mouse'))steer(X);
  if(held?.pointer===e.pointerId){held.X=X;held.Y=Y}
 };
 scene.onpointerup=e=>{
+ if(tracing?.pointer===e.pointerId)tracing=null;
  pointers.delete(e.pointerId);if(!held||held.pointer!==e.pointerId)return;
  const h=held;held=null;
  if(level===5){if(stage-h.at>=.47)found(h.id);else toast('再按久一点，直到金圈合拢',1000)}
  if(level===7&&dist(e.clientX-h.sx,e.clientY-h.sy)>10){if(pocket(h.id,e.clientX,e.clientY))found(h.id);else wrong('拖进下方同款口袋')}
 };
-scene.onpointercancel=scene.onlostpointercapture=e=>{pointers.delete(e.pointerId);if(held?.pointer===e.pointerId)held=null};
+scene.onpointercancel=scene.onlostpointercapture=e=>{pointers.delete(e.pointerId);if(held?.pointer===e.pointerId)held=null;if(tracing?.pointer===e.pointerId)tracing=null};
 scene.onwheel=e=>{if(view){e.preventDefault();zoom(Math.exp(-e.deltaY*.0017),e.clientX,e.clientY)}};
 $('#plus').onclick=()=>zoom(1.5);$('#minus').onclick=()=>zoom(1/1.5);$('#leave').onclick=()=>gallery(false);
-function about(){show('about','<h1>佑綝画了一座小镇</h1><p class="story">如果一座房子是蛋糕做的，过生日时，谁来吹灭屋顶的蜡烛？</p><p class="story">在佑綝小朋友的画里，猫咪把车站顶在头上，鲸鱼游过天空，云朵上还开着一家魔法屋。</p><p class="story">《奇妙寻宝镇》根据佑綝小朋友的九幅绘画作品改编。今晚小镇过生日，45 位客人却从画里溜了出来。快跟着音乐，带他们回去吃蛋糕吧！</p><h2>原画 · 佑綝</h2>'+btn('回到游戏','back')+btn('看整幅画','view',true))}
+$('#gallery-prev').onclick=()=>browsePaintings(-1);$('#gallery-next').onclick=()=>browsePaintings(1);
+function about(){show('about','<h1>佑綝画了一座小镇</h1><h2>和 Yolanda 一起探索她笔下的奇幻世界</h2><p class="story">如果一座房子是蛋糕做的，过生日时，谁来吹灭屋顶的蜡烛？</p><p class="story">在佑綝小朋友的画里，猫咪把车站顶在头上，鲸鱼游过天空，云朵上还开着一家魔法屋。</p><p class="story">《奇妙寻宝镇》根据佑綝小朋友的九幅绘画作品改编。今晚小镇过生日，45 位客人却从画里溜了出来。快跟着音乐，带他们回去吃蛋糕吧！</p><h2>原画 · 佑綝</h2>'+btn('回到游戏','back')+btn('看整幅画','view',true))}
 function levels(){show('levels','<h1>九幅画的旅行</h1><p>原画 · 佑綝　　★ '+sumStars()+' / 27</p><div class="grid">'+chapters.map(([title],i)=>'<button data-level="'+i+'" class="level '+(i===level?'now':'')+'"><img src="'+thumbs[i]+'" alt="">'+(i+1)+' '+title+'<small>'+(data.stars[i]?'★'.repeat(data.stars[i]):(data.progress[i]?.hits.length||0)+' / 5')+'</small></button>').join('')+'</div>'+btn('作品介绍','about',true)+btn('闪电追逐','speed'))}
 function album(){
  for(let l=0;l<9;l++)if(!targets[l*5]&&data.owned.some(i=>Math.floor(i/5)===l)){
@@ -594,7 +878,7 @@ function album(){
  $('#book').classList.remove('dot');show('album','<h1>我的贴纸册</h1><p>已收集 '+data.owned.length+' / 45　　★ '+sumStars()+' / 27</p>'+chapters.map(([name,style],l)=>'<h2>'+name+'</h2><p>'+style+'</p><div class="shelf">'+Array.from({length:5},(_,i)=>{
  const id=l*5+i;return data.owned.includes(id)?tile(id,false,true):'<span class="item locked"><span class="disc">?</span>未收集</span>'}).join('')+'</div>').join('')+btn('选择关卡','levels'))
 }
-function pause(){if(mode!=='play'||paused||view)return;held=null;
+function pause(){if(mode!=='play'||paused||view)return;held=tracing=null;
  show('pause','<h1>'+chapters[level][0]+'</h1><h2>'+chapters[level][1]+'</h2><p>'+(race?'60 秒内，只点下方同款的飞行贴纸。点错扣两秒。':chapters[level][3]+'<br>不用灯泡得三星，用一两次得两星。')+'</p>'+btn('继续玩','back')+btn('重玩','retry',true)+'<br>'+btn('选关','levels',true)+btn('看整幅画','view',true)+btn('闪电追逐','speed',true)+'<br><button class="pill alt" id="musicBtn" data-act="music"></button>'+btn('作品介绍','about',true));musicText()
 }
 function finish(restored=false){
@@ -602,18 +886,38 @@ function finish(restored=false){
  data.stars[level]=Math.max(data.stars[level]||0,stars);save();
  if(!restored)tone([523,659,784,1047,0,784,1047],.14);
  const all=doneCount()===9;
- show('win','<h1 style="color:#ffb326;-webkit-text-stroke:1.4px #733623;font-size:38px">'+'★'.repeat(stars)+'☆'.repeat(3-stars)+'</h1><h1>'+chapters[level][0]+' · 完成</h1><div class="shelf">'+list.map(i=>tile(i,false,true)).join('')+'</div><p>'+(level===8&&!all?'还有客人在等你，回去接他们吧！':chapters[level][4])+'<br>已完成 '+doneCount()+' / 9 幅画</p>'+btn(all?'点亮生日夜':'下一关',all?'celebrate':'next')+btn('重玩','retry',true)+btn('选关','levels',true),true)
+ show('win','<h1 style="color:#ffb326;-webkit-text-stroke:1.4px #733623;font-size:38px">'+'★'.repeat(stars)+'☆'.repeat(3-stars)+'</h1><h1>'+chapters[level][0]+' · 完成</h1><div class="shelf">'+list.map(i=>tile(i,false,true)).join('')+'</div><p>'+(level===8&&!all?'还有客人在等你，回去接他们吧！':chapters[level][4])+'<br>已完成 '+doneCount()+' / 9 幅画</p>'+btn(all?'点亮生日夜':'下一关',all?'celebrate':'next')+btn('看整幅画','view',true)+btn('重玩','retry',true)+btn('选关','levels',true),true)
 }
 function speedEnd(){mode='result';data.best=Math.max(score,data.best);save();show('win','<h1>抓到 '+score+' 个！</h1><p>闪电追逐 · 个人纪录 '+data.best+'</p>'+btn('再来一次','speed')+btn('回到故事','story',true),true)}
 function celebrate(){hide();mode='party';mix();document.body.classList.add('party');partyEnd=stage+5;fire=0;tone([392,392,440,392,523,494,0,392,392,440,392,587,523],.23)}
 function birthday(){mode='result';document.body.className='';show('win','<h1>小镇，生日快乐！</h1><p>45 位客人，一个都没落下。<br>佑綝画下了这座小镇，你把大家带回了家。</p><h2>九幅画 · '+sumStars()+' / 27 颗星</h2>'+btn('贴纸册','album')+btn('闪电追逐','speed')+btn('选关','levels',true),true)}
 function back(){if($('#close').hidden)return;if(modal==='profile')return album();if(mode==='result')return race?speedEnd():finish(true);hide()}
+function nextLevel(){
+ if(mode!=='result'||modal!=='win'||doneCount()>=9)return;
+ let l=(level+1)%9;
+ while(data.stars[l])l=(l+1)%9;
+ reset(l,true);
+}
+// Some touch browsers suppress a synthetic click after a drawing gesture.
+// Advance on a short tap, while leaving scroll gestures and keyboard clicks intact.
+let nextTap=null;
+inside.onpointerdown=e=>{
+ const button=e.target.closest('[data-act="next"]');
+ if(e.pointerType==='touch'&&button)nextTap={id:e.pointerId,x:e.clientX,y:e.clientY,button};
+};
+inside.onpointercancel=()=>{nextTap=null};
+inside.onpointerup=e=>{
+ const tap=nextTap;nextTap=null;
+ if(tap?.id!==e.pointerId||dist(tap.x-e.clientX,tap.y-e.clientY)>10)return;
+ if(document.elementFromPoint(e.clientX,e.clientY)?.closest('button')===tap.button)nextLevel();
+};
 inside.onclick=e=>{
+ if(mode==='load')return;
  const b=e.target.closest('button');if(!b)return;
  if(b.dataset.level!=null){const l=+b.dataset.level;return reset(l,data.progress[l]?.hits.length!==5)}
  if(b.dataset.id!=null){let i=+b.dataset.id;show('profile',big(i)+'<h1>'+targets[i].name+'</h1><p>'+chapters[Math.floor(i/5)].slice(0,2).join(' · ')+'</p>'+btn('贴纸册','album'));return}
  const act=b.dataset.act;
- const actions={music:setMusic,back,next:()=>{let l=(level+1)%9;while(data.stars[l])l=(l+1)%9;reset(l,true)},retry:()=>reset(level,false,race),view:()=>gallery(true),levels,about,speed:()=>reset(0,false,true),story:()=>reset(data.level,true),album,celebrate};actions[act]?.()
+ const actions={music:setMusic,back,next:nextLevel,retry:()=>reset(level,false,race),view:()=>gallery(true),levels,about,speed:()=>reset(0,false,true),story:()=>reset(data.level,true),album,celebrate};actions[act]?.()
 };
 veil.onclick=e=>{if(e.target===veil)back()};$('#close').onclick=back;
 $('#items').onclick=e=>{const b=e.target.closest('button');if(!b||mode!=='play')return;let id=+b.dataset.id;
@@ -623,9 +927,10 @@ $('#items').onclick=e=>{const b=e.target.closest('button');if(!b||mode!=='play')
 $('#mission').onclick=()=>{if(mode==='play')levels()};$('#hint').onclick=hint;$('#pause').onclick=rule.onclick=pause;
 $('#book').onclick=()=>{if(mode==='play')album()};$('#brand').onclick=()=>{if(mode==='play')about()};
 window.onkeydown=e=>{if(e.key==='Escape')return view?gallery(false):paused?back():pause();if(paused)return;
- if(view){if(e.key==='0')resetView();if(e.key==='+')zoom(1.3);if(e.key==='-')zoom(.77);return}
+ if(view){if(e.key==='0')resetView();if(e.key==='+')zoom(1.3);if(e.key==='-')zoom(.77);if(e.key==='ArrowLeft')browsePaintings(-1);if(e.key==='ArrowRight')browsePaintings(1);return}
+ if(level===2&&e.code==='Space'&&e.target.tagName!=='BUTTON'){e.preventDefault();if(!e.repeat)launchTrain();return}
  if(e.key.toLowerCase()==='h')hint();if(level===4&&['ArrowLeft','ArrowRight'].includes(e.key))basket=clamp(basket+(e.key==='ArrowLeft'?-.07:.07),0,1)};
-window.onblur=()=>{held=null;pointers.clear();if(race)pause()};document.addEventListener('visibilitychange',()=>{if(document.hidden&&race)pause()});
+window.onblur=()=>{held=tracing=null;pointers.clear();if(race)pause()};document.addEventListener('visibilitychange',()=>{if(document.hidden&&race)pause()});
 const sparkles=Array.from({length:29},()=>[rand(1),rand(1),rand(6.28)]);
 function drawSticker(p){
  const {id,lit,leaf}=p,T=stage,grab=held?.id===id,highlight=mark===id&&until>stage;
@@ -637,21 +942,23 @@ function drawSticker(p){
  if(leaf){g.scale(R/30,R/30);g.beginPath();g.moveTo(-19,21);g.bezierCurveTo(-39,-9,-2,-22,25,-24);g.bezierCurveTo(23,7,17,34,-19,21);g.fillStyle='#75c971';g.strokeStyle='#fff7c2';g.lineWidth=4;g.fill();g.stroke();g.shadowColor='transparent';g.beginPath();g.moveTo(-25,27);g.lineTo(13,-11);g.strokeStyle='#266046';g.lineWidth=3;g.stroke()}
  else{
  if(level===5){circle(g,0,0,R);g.fillStyle='#b7f9ff85';g.fill();g.strokeStyle='#f2fffe';g.lineWidth=2;g.stroke();g.fillStyle='white';circle(g,-.56*R,-.6*R,R*.12);g.fill()}
- const r=R*(level===5?.91:1.2);g.drawImage(targets[id].sprite,-r,-r,r*2,r*2);
+ const r=R*(level===5?.91:level===0&&!race?1.02:1.2);g.drawImage(targets[id].sprite,-r,-r,r*2,r*2);
  if(level!==5){star(g,.66*R,-.65*R,.26*R,'#ffdf56',T,5)}
  if(grab&&level===5){g.beginPath();g.arc(0,0,R,-PI/2,-PI/2+2*PI*clamp((T-held.at)/.47,0,1));g.lineWidth=6;g.strokeStyle='#ffdc34';g.stroke()}
  }
  g.restore()
 }
 function drawWorld(){
- if(view){g.fillStyle='#153432';g.fillRect(0,0,W,H);g.drawImage(art,x,y,art.width*scale,art.height*scale);return}
- const cover=Math.max(W/art.width,H/art.height),w=cover*art.width,h=cover*art.height;
- const pan=matchMedia('(prefers-reduced-motion: reduce)').matches?.5:W<H?.5+.46*Math.sin(stage*.135):.5+.28*Math.sin(stage*.105);
- g.drawImage(art,(W-w)*pan,(H-h)*pan,w,h);g.fillStyle=mode==='party'?'#24113a60':level===8?'#21194880':'#24141d29';g.fillRect(0,0,W,H);
+ if(view){
+  g.fillStyle='#153432';g.fillRect(0,0,W,H);
+  g.save();g.beginPath();g.rect(0,0,W,galleryHeight());g.clip();
+  g.drawImage(galleryArt,x,y,galleryArt.width*scale,galleryArt.height*scale);g.restore();return;
+ }
+ drawPainting();
  for(const [a,b,c] of sparkles){const k=wave(stage*2+c);if(k>.55)star(g,a*W,b*H+Math.sin(c+stage)*14,(k-.5)*13,'#fff3ab',.2)}
  if(mode==='party'){for(let i=0;i<5;i++){let q=R*1.2;g.drawImage(targets[list[i]].sprite,(i+.5)*W/5-q,H*.7-q-Math.abs(Math.sin(stage*3+i))*q,2*q,2*q)}return}
- if(level===2){const mid=box.l+box.w/2,d=(box.w-2*R)*.145;
- g.save();g.fillStyle='#ffcc3675';g.fillRect(mid-d,box.t,d*2,box.h);g.setLineDash([10,6]);g.strokeStyle='#ffe36c';g.lineWidth=4;g.strokeRect(mid-d,box.t,d*2,box.h);g.restore()}
+ if(level===1){drawRoute();return}
+ if(level===2){drawTrain();return}
  if(level===4){const width=Math.max(R*2.9,box.w*.17),a=clamp(box.l+box.w*basket,box.l+width/2,box.l+box.w-width/2),b=box.t+box.h-R*.65;
  g.save();g.translate(a,b);g.strokeStyle='#552c20';g.lineWidth=3;g.fillStyle='#f49748';g.beginPath();g.moveTo(-width*.46,0);g.lineTo(-width*.36,R*.62);g.lineTo(width*.36,R*.62);g.lineTo(width*.46,0);g.closePath();g.fill();g.stroke();g.fillStyle='#ffdf71';g.beginPath();g.roundRect(-width/2,-6,width,12,6);g.fill();g.stroke();star(g,0,R*.28,R*.27,'#fff5c3',0,5);g.restore();
  if(!paused&&mode==='play')for(let i of remaining()){const p=position(i);if(p.v>.875&&Math.abs(a-p.x)<width*.55)found(i)}
