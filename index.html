@@ -1980,7 +1980,7 @@ function startOpening(){
 function finishOpening(){
  if(!introOpen)return;
  openingSerial++;openingSound.pause();openingAnimating=false;introOpen=false;
- data.introSeen=true;save();opening.hidden=true;surface.inert=false;
+ opening.hidden=true;surface.inert=false;
  unlock();mix();dirty=true;
  const target=openingReturn?.isConnected?openingReturn:inside.querySelector('[data-act=back]')||$('#pause');
  target.focus({preventScroll:true});
@@ -2330,7 +2330,7 @@ function frame(ms){
 window.addEventListener('resize',resize);
 window.visualViewport?.addEventListener('resize',resize);
 document.fonts.ready.then(()=>{if(ready)resize()});
-if(!data.introSeen)showOpening();
+showOpening();
 reset(data.level,true);
 
 </script></body></html>
