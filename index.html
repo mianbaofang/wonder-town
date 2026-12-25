@@ -9979,6 +9979,7 @@ function loadImage(src, timeoutMs = 15000) {
 async function reset(l, restore = false, speed = false, bonus = false) {
  const ticket = ++serial; ready = false; paused = true; mode = 'load';
  level = l; applyThemePalette();
+ ThreeStage.hide(); f.clearRect(0, 0, W, H); fxWasActive = false;
  loader.hidden = false; loadMsg.textContent = T('正在翻到第 ' + (l + 1) + ' 幅立体画…', 'Opening painting ' + (l + 1) + '…');
  let im;
  try { im = await loadImage(maps[l], 16000); }
@@ -10010,6 +10011,7 @@ async function reset(l, restore = false, speed = false, bonus = false) {
  }
  galleryTray.hidden = true; galleryRequest++;
  storeProgress(mem?.round ?? null); hud(); resize(); showOrientPill(); prev = performance.now();
+ if (!ThreeStage.isActive()) { ThreeStage.hide(); f.clearRect(0, 0, W, H); fxWasActive = true; }
  if (!playing) { playing = true; requestAnimationFrame(frame); }
  if (hits.length === 5) finish(true);
  else if (!race) guide(!hits.length);
